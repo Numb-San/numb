@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة التحكم | Signal X Zone</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1220;color:#eef3fa;font-family:system-ui,Tahoma,sans-serif;font-size:16px;padding:14px}
+main{max-width:720px;margin:auto}
+h1{font-size:20px}h2{font-size:17px;margin:18px 0 8px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.c{background:#131d33;border:1px solid #30425f;border-radius:14px;padding:14px;text-align:center}
+.c b{display:block;font-size:26px}.c span{font-size:13px;color:#9fb0c9}
+input,button{font:inherit;color:#eef3fa;background:#0d1627;border:1px solid #30425f;border-radius:10px;padding:11px;width:100%;margin:5px 0}
+button{background:#3b82f6;border-color:#3b82f6;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 4px;border-bottom:1px solid #22304a;text-align:right;word-break:break-all}
+th{color:#9fb0c9}
+.n{color:#9fb0c9;font-size:13px;line-height:1.7}.e{color:#ff9a9a}
+.h{display:none}
+.w{overflow-x:auto}
+a{color:#6aa6ff}
+</style>
+</head>
+<body>
+<main>
+<h1>لوحة التحكم</h1>
+<div id="msg" class="n">جاري التحميل...</div>
+<div id="lg" class="h">
+<input id="e" type="email" placeholder="بريد المشرف" dir="ltr">
+<input id="p" type="password" placeholder="كلمة المرور" dir="ltr">
+<button id="go">دخول</button>
+<div id="er" class="e"></div>
+</div>
+<div id="db" class="h">
+<div class="g">
+<div class="c"><b id="a1">0</b><span>إجمالي المسجلين</span></div>
+<div class="c"><b id="a2">0</b><span>سجلوا اليوم</span></div>
+<div class="c"><b id="a3">0</b><span>آخر 7 أيام</span></div>
+<div class="c"><b id="a4">0</b><span>نشطون آخر 7 أيام</span></div>
+</div>
+<h2>حسب الدولة</h2>
+<div class="w"><table id="ct"></table></div>
+<h2>المسجلون</h2>
+<input id="q" placeholder="بحث بالاسم أو البريد أو الرقم">
+<div class="w"><table id="ut"></table></div>
+<button id="cp">نسخ القائمة (CSV)</button>
+<p class="n">أرقام الهاتف غير موثقة برسالة نصية. القائمة تعرض آخر 1000 مسجل. <a href="app.html">العودة للتطبيق</a> · <a href="#" id="out">خروج</a></p>
+</div>
+</main>
+<script type="module">
+import { firebaseConfig, adminEmail } from './firebase-config.js';
+const B = 'https://www.gstatic.com/firebasejs/10.12.2/';
+const $ = i => document.getElementById(i);
+const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+if (String(firebaseConfig.apiKey).startsWith('PASTE')) {
+  $('msg').textContent = 'لم يتم ملء firebase-config.js بعد.';
+} else {
+  const A = await import(B + 'firebase-app.js');
+  const Au = await import(B + 'firebase-auth.js');
+  const F = await import(B + 'firebase-firestore.js');
+  const app = A.initializeApp(firebaseConfig);
+  const auth = Au.getAuth(app);
+  const db = F.getFirestore(app);
+  let rows = [];
+  const fmt = t => t && t.toDate ? t.toDate().toLocaleString('ar') : '-';
+  function draw(filter) {
+    const f = (filter || '').toLowerCase();
+    const L = rows.filter(r => !f || (r.name + r.email + r.phone + r.country).toLowerCase().includes(f));
+    $('ut').innerHTML = '<tr><th>الاسم</th><th>البريد</th><th>الهاتف</th><th>الدولة</th><th>التسجيل</th></tr>' +
+      L.map(r => '<tr><td>' + esc(r.name) + '</td><td dir="ltr">' + esc(r.email) + '</td><td dir="ltr">' + esc(r.phone) + '</td><td>' + esc(r.country) + '</td><td>' + esc(fmt(r.createdAt)) + '</td></tr>').join('');
+  }
+  async function load() {
+    const q = F.query(F.collection(db, 'users'), F.orderBy('createdAt', 'desc'), F.limit(1000));
+    const snap = await F.getDocs(q);
+    rows = snap.docs.map(d => d.data());
+    const now = Date.now(), day = new Date(); day.setHours(0, 0, 0, 0);
+    const ms = r => r.createdAt && r.createdAt.toMillis ? r.createdAt.toMillis() : 0;
+    const ll = r => r.lastLogin && r.lastLogin.toMillis ? r.lastLogin.toMillis() : 0;
+    $('a1').textContent = rows.length;
+    $('a2').textContent = rows.filter(r => ms(r) >= day.getTime()).length;
+    $('a3').textContent = rows.filter(r => ms(r) >= now - 7 * 864e5).length;
+    $('a4').textContent = rows.filter(r => ll(r) >= now - 7 * 864e5).length;
+    const by = {};
+    rows.forEach(r => { const k = r.country || 'غير محدد'; by[k] = (by[k] || 0) + 1; });
+    $('ct').innerHTML = Object.entries(by).sort((a, b) => b[1] - a[1]).map(e => '<tr><td>' + esc(e[0]) + '</td><td>' + e[1] + '</td></tr>').join('');
+    draw('');
+  }
+  $('q').oninput = () => draw($('q').value);
+  $('cp').onclick = async () => {
+    const t = ['name,email,phone,country,created'].concat(rows.map(r => [r.name, r.email, r.phone, r.country, fmt(r.createdAt)].map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"').join(','))).join('\n');
+    try { await navigator.clipboard.writeText(t); $('cp').textContent = 'تم النسخ'; } catch (e) { $('cp').textContent = 'تعذر النسخ'; }
+  };
+  $('out').onclick = e => { e.preventDefault(); Au.signOut(auth); };
+  $('go').onclick = async () => {
+    $('er').textContent = '';
+    try { await Au.signInWithEmailAndPassword(auth, $('e').value.trim().toLowerCase(), $('p').value); }
+    catch (x) { $('er').textContent = 'البريد أو كلمة المرور غير صحيحة.'; }
+  };
+  Au.onAuthStateChanged(auth, async u => {
+    $('lg').className = $('db').className = 'h';
+    if (!u) { $('msg').textContent = 'سجّل الدخول ببريد المشرف.'; $('lg').className = ''; return; }
+    if (u.email !== adminEmail) { $('msg').textContent = 'هذا الحساب ليس مشرفاً. لا توجد صلاحية.'; $('lg').className = ''; return; }
+    $('msg').textContent = '';
+    $('db').className = '';
+    try { await load(); } catch (e) { $('msg').textContent = 'تعذر تحميل البيانات: ' + (e.code || e) + ' (تأكد من نشر قواعد Firestore)'; }
+  });
+}
+</script>
+</body>
+</html>
