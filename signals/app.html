@@ -37,9 +37,32 @@ button.on,button.p{background:var(--ac);border-color:var(--ac);font-weight:700}
 .hide{display:none}.empty{text-align:center;color:var(--mut);padding:26px}
 textarea{width:100%;min-height:90px}
 footer{position:fixed;bottom:0;left:0;right:0;background:#0b1220;border-top:1px solid var(--line);color:#aebbd1;font-size:12px;text-align:center;padding:7px 12px;line-height:1.5}
+#spx{position:fixed;inset:0;background:#0a0e1a;z-index:1000;display:flex;align-items:center;justify-content:center;pointer-events:none;animation:spxOut .65s ease-in-out 2.1s forwards}
+#spx .w{position:relative;animation:spxIn .8s cubic-bezier(.22,1,.36,1) both}
+#spx svg{display:block;width:min(74vw,320px);height:auto;overflow:visible}
+#spx .pl{stroke-dasharray:700;stroke-dashoffset:700;transform-box:fill-box;transform-origin:center;animation:spxDraw .7s ease-out .1s forwards,spxBeat 1s ease-in-out .85s infinite}
+#spx .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(30px,9vw,46px);direction:ltr;text-shadow:0 2px 14px #0a0e1a,0 0 5px #0a0e1a;opacity:0;transform:translateY(12px) scale(.94);filter:blur(5px);animation:spxWm .85s cubic-bezier(.22,1,.36,1) .35s forwards}
+#spx .wm .x{color:#f43f5e}
+@keyframes spxDraw{to{stroke-dashoffset:0}}
+@keyframes spxBeat{0%,100%{transform:scale(1);filter:drop-shadow(0 0 5px rgba(59,130,246,.55))}30%{transform:scale(1.05);filter:drop-shadow(0 0 17px rgba(244,63,94,.8))}45%{transform:scale(.985)}60%{transform:scale(1.025);filter:drop-shadow(0 0 12px rgba(59,130,246,.7))}}
+@keyframes spxWm{to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes spxIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@keyframes spxOut{to{opacity:0;visibility:hidden}}
 </style>
 </head>
 <body>
+<div id="spx" aria-hidden="true">
+<div class="w">
+<svg viewBox="0 0 512 512" fill="none">
+<defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#f43f5e"/>
+</linearGradient></defs>
+<path class="pl" d="M40 256 L130 256 L165 180 L205 330 L240 256 L300 256 L330 205 L360 300 L385 256 L472 256" stroke="url(#spg)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="wm">Signal<span class="x">X</span></div>
+</div>
+</div>
+<script>setTimeout(function(){var s=document.getElementById('spx');if(s)s.remove()},3000)</script>
 <header><h1 dir="ltr">Signal X Zone</h1><button id="inst" class="hide p">تثبيت</button></header>
 <main>
 <div class="hero"><b>توصيات يومية على EUR/USD والذهب</b><p>دخول ووقف خسارة وهدف لكل صفقة، مع ملخص الأخبار، وسجل نتائج شفاف لكل توصية رابحة أو خاسرة.</p></div>
