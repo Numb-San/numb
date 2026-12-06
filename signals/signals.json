@@ -1,9 +1,89 @@
 {
-  "sample": true,
-  "signals": [
-    {"id":"s1","ts":1796540000000,"pair":"EUR/USD","dir":"BUY","entry":1.085,"sl":1.082,"tp":1.091,"grade":"A","status":"open","note":"مثال تجريبي: بيانات أمريكية ضعيفة تضغط على الدولار."},
-    {"id":"s2","ts":1796450000000,"pair":"XAU/USD","dir":"SELL","entry":2700,"sl":2710,"tp":2670,"grade":"B","status":"open","note":"مثال تجريبي: الذهب عند مقاومة قوية."},
-    {"id":"s3","ts":1796360000000,"pair":"EUR/USD","dir":"SELL","entry":1.09,"sl":1.093,"tp":1.084,"grade":"B","status":"won","note":"مثال تجريبي."},
-    {"id":"s4","ts":1796270000000,"pair":"XAU/USD","dir":"BUY","entry":2650,"sl":2640,"tp":2680,"grade":"C","status":"lost","note":"مثال تجريبي."}
-  ]
+ "sample": true,
+ "signals": [
+  {
+   "id": "s1",
+   "time": "2026-12-06T11:30:00Z",
+   "asset": "EUR/USD",
+   "dir": "BUY",
+   "entry": 1.085,
+   "sl": 1.082,
+   "tp1": 1.091,
+   "tp2": 1.096,
+   "tp3": 1.101,
+   "grade": "A",
+   "status": "open",
+   "cls": "forex",
+   "note": "مثال تجريبي: شراء اليورو."
+  },
+  {
+   "id": "s2",
+   "time": "2026-12-06T10:15:00Z",
+   "asset": "XAU/USD",
+   "dir": "SELL",
+   "entry": 2700,
+   "sl": 2710,
+   "tp1": 2680,
+   "tp2": 2660,
+   "grade": "B",
+   "status": "open",
+   "cls": "gold",
+   "note": "مثال تجريبي: بيع الذهب."
+  },
+  {
+   "id": "s4",
+   "time": "2026-12-06T09:30:00Z",
+   "asset": "BTC/USDT",
+   "dir": "BUY",
+   "entry": 97000,
+   "sl": 95500,
+   "tp1": 100000,
+   "tp2": 103000,
+   "grade": "B",
+   "status": "open",
+   "cls": "crypto",
+   "note": "مثال تجريبي: شراء بيتكوين."
+  },
+  {
+   "id": "s5",
+   "time": "2026-12-06T09:00:00Z",
+   "asset": "NVDA",
+   "dir": "BUY",
+   "entry": 140,
+   "sl": 136,
+   "tp1": 148,
+   "grade": "B",
+   "status": "open",
+   "cls": "stock",
+   "note": "مثال تجريبي: شراء سهم إنفيديا."
+  },
+  {
+   "id": "s6",
+   "time": "2026-12-06T08:45:00Z",
+   "asset": "US30",
+   "dir": "BUY",
+   "entry": 44800,
+   "sl": 44650,
+   "tp1": 45100,
+   "grade": "A",
+   "status": "open",
+   "cls": "index",
+   "note": "مثال تجريبي: شراء مؤشر داو جونز."
+  },
+  {
+   "id": "s3",
+   "time": "2026-12-06T07:00:00Z",
+   "asset": "GBP/USD",
+   "dir": "BUY",
+   "entry": 1.272,
+   "sl": 1.269,
+   "tp1": 1.278,
+   "grade": "B",
+   "status": "won",
+   "result": 2.0,
+   "closed_at": "2026-12-06T14:45:00Z",
+   "cls": "forex",
+   "note": "مثال تجريبي."
+  }
+ ]
 }
