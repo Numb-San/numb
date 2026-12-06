@@ -204,9 +204,22 @@ body.light #tvf,body.light .chip{background:#eef2fa}
 <div class="pgh"><button class="pgb">→</button><h2>لوحة التحكم</h2></div>
 <div id="admGate"></div>
 <div id="admBody" class="hide">
-<div class="card"><h3>📤 نشر توصية</h3><p class="note">سطر لكل توصية، مثل: <span dir="ltr">EURUSD BUY 1.0850 SL 1.0820 TP1 1.0910 TP2 1.0960 A | ملاحظة</span></p><textarea id="admPt" dir="auto" style="width:100%;min-height:90px"></textarea>
-<div class="row" style="margin-top:6px"><button class="p" id="admGo">معاينة</button><button class="p hide" id="admPub">نشر</button><button id="admCancelEdit" class="hide">إلغاء التعديل</button></div>
-<div id="admPrev"></div></div>
+<div class="card"><h3>📤 نشر توصية</h3>
+<div class="row" style="flex-wrap:wrap;gap:6px"><input id="afAsset" dir="ltr" placeholder="EURUSD · BTCUSDT · NVDA" style="flex:1;min-width:150px">
+<span id="afDir" style="display:inline-flex;gap:6px"><button type="button" class="on" data-d="BUY">شراء</button><button type="button" data-d="SELL">بيع</button></span></div>
+<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px">
+<label style="text-align:center;margin:0"><small class="note">الدخول</small><input id="afE" type="number" step="any" inputmode="decimal" dir="ltr" style="width:100%;min-width:0;padding:8px 4px;text-align:center"></label>
+<label style="text-align:center;margin:0"><small class="note">هدف 1</small><input id="afTP1" type="number" step="any" inputmode="decimal" dir="ltr" style="width:100%;min-width:0;padding:8px 4px;text-align:center"></label>
+<label style="text-align:center;margin:0"><small class="note">هدف 2</small><input id="afTP2" type="number" step="any" inputmode="decimal" dir="ltr" style="width:100%;min-width:0;padding:8px 4px;text-align:center"></label>
+<label style="text-align:center;margin:0"><small class="note">هدف 3</small><input id="afTP3" type="number" step="any" inputmode="decimal" dir="ltr" style="width:100%;min-width:0;padding:8px 4px;text-align:center"></label>
+<label style="text-align:center;margin:0"><small class="note">الوقف</small><input id="afSL" type="number" step="any" inputmode="decimal" dir="ltr" style="width:100%;min-width:0;padding:8px 4px;text-align:center"></label>
+</div>
+<div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px"><select id="afGrade" style="font:inherit;color:var(--tx);background:#161619;border:1px solid var(--line);border-radius:10px;padding:9px"><option value="A">تقييم A</option><option value="B" selected>تقييم B</option><option value="C">تقييم C</option></select>
+<input id="afNote" placeholder="ملاحظة (اختياري)" style="flex:1;min-width:150px"></div>
+<div class="row" style="margin-top:8px"><button class="p" id="admGo">معاينة</button><button class="p hide" id="admPub">نشر الآن</button><button id="admCancelEdit" class="hide">إلغاء التعديل</button></div>
+<div id="admPrev"></div>
+<details style="margin-top:8px"><summary class="note" style="cursor:pointer">لصق سطر جاهز (اختياري، صيغة قديمة)</summary><p class="note">سطر لكل توصية، مثل: <span dir="ltr">EURUSD BUY 1.0850 SL 1.0820 TP1 1.0910 TP2 1.0960 A | ملاحظة</span></p><textarea id="admPt" dir="auto" style="width:100%;min-height:70px"></textarea><div class="row" style="margin-top:6px"><button id="admLineGo">معاينة الأسطر</button></div></details>
+</div>
 <div class="card"><h3>📡 التوصيات المنشورة</h3><div id="admList"><div class="empty">جارٍ التحميل...</div></div></div>
 <div class="card"><h3>📊 إحصائيات</h3><div id="admStats" class="note">جارٍ التحميل...</div></div>
 <div class="card"><h3>📢 شريط إعلان</h3><textarea id="admAnn" style="width:100%;min-height:54px" placeholder="نص الإعلان الذي يظهر أعلى التطبيق..."></textarea><label class="row" style="margin:6px 0"><input type="checkbox" id="admAnnOn" style="width:auto"> إظهار الإعلان في التطبيق</label><button class="p" id="admAnnSave">حفظ الإعلان</button></div>
@@ -433,21 +446,58 @@ g.innerHTML='';b.classList.remove('hide');admWire()};
 let ADMW=false;window.__editId=null;window.__admDocs={};
 const ISOZ=()=>new Date().toISOString().replace(/\.\d+Z$/,'Z');
 function admWire(){if(ADMW)return;ADMW=true;
-$('#admGo').onclick=()=>{
-const L=$('#admPt').value.split('\n').filter(x=>x.trim());
-window.__pend=L.map(parse).filter(Boolean);
-$('#admPrev').innerHTML=window.__pend.length?window.__pend.map(s=>`<div class="note" dir="ltr" style="text-align:start">✅ ${esc(PR(s))} · ${s.dir} · دخول ${s.entry} · SL ${s.sl} · TP ${TPS(s).join(' / ')} · ${s.grade}</div>`).join(''):'<div class="note" style="color:#ff9a9a">لم يتم فهم أي سطر، راجع الصيغة.</div>';
+let afDir='BUY';
+$$('#afDir button').forEach(b=>b.onclick=()=>{afDir=b.dataset.d;$$('#afDir button').forEach(x=>x.classList.toggle('on',x==b))});
+const aNum=id=>{const v=$('#'+id).value.trim();return v===''?null:+v};
+const clearForm=()=>{$('#afAsset').value='';$('#afE').value='';$('#afTP1').value='';$('#afTP2').value='';$('#afTP3').value='';$('#afSL').value='';$('#afNote').value='';$('#afGrade').value='B';afDir='BUY';$$('#afDir button').forEach(x=>x.classList.toggle('on',x.dataset.d=='BUY'));$('#admPt').value=''};
+const readForm=()=>{
+const bad=m=>{window.toast(m);return null};
+const a=$('#afAsset').value.trim().toUpperCase().replace(/[\s\/\\-]/g,'');
+if(!a)return bad('اكتب اسم الأصل مثل EURUSD أو BTCUSDT أو NVDA');
+if(!/^[A-Z0-9]{2,15}$/.test(a))return bad('اسم الأصل غير مفهوم: حروف إنجليزية وأرقام فقط');
+const e=aNum('afE'),s1=aNum('afSL'),t1=aNum('afTP1'),t2=aNum('afTP2'),t3=aNum('afTP3');
+if(e==null||!isFinite(e)||e<=0)return bad('اكتب سعر الدخول');
+if(s1==null||!isFinite(s1)||s1<=0)return bad('اكتب وقف الخسارة');
+if(t1==null||!isFinite(t1)||t1<=0)return bad('اكتب الهدف الأول على الأقل');
+if(t3!=null&&t2==null)return bad('املأ الهدف الثاني قبل الثالث');
+const tps=[t1,t2,t3].filter(x=>x!=null);
+if(afDir=='BUY'){
+if(s1>=e)return bad('صفقة شراء: وقف الخسارة يجب أن يكون أسفل سعر الدخول');
+if(tps.some(t=>t<=e))return bad('صفقة شراء: الأهداف يجب أن تكون فوق سعر الدخول');
+for(let i=1;i<tps.length;i++)if(tps[i]<=tps[i-1])return bad('صفقة شراء: الأهداف تصاعدية، هدف 2 أكبر من هدف 1');
+}else{
+if(s1<=e)return bad('صفقة بيع: وقف الخسارة يجب أن يكون فوق سعر الدخول');
+if(tps.some(t=>t>=e))return bad('صفقة بيع: الأهداف يجب أن تكون أسفل سعر الدخول');
+for(let i=1;i<tps.length;i++)if(tps[i]>=tps[i-1])return bad('صفقة بيع: الأهداف تنازلية، هدف 2 أصغر من هدف 1');
+}
+let asset=a;
+if(/^(XAU|XAG)USD$/.test(a))asset=a.slice(0,3)+'/USD';
+else if(/^[A-Z]{6}$/.test(a))asset=a.slice(0,3)+'/'+a.slice(3);
+else if(/(USDT|USDC)$/.test(a)&&a.length>4)asset=a.replace(/(USDT|USDC)$/,'')+'/'+a.match(/(USDT|USDC)$/)[1];
+const o={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),time:ISOZ(),asset,dir:afDir,entry:e,sl:s1,tp1:t1,grade:$('#afGrade').value||'B',status:'open'};
+if(t2!=null)o.tp2=t2;if(t3!=null)o.tp3=t3;
+const cl=CLS({asset});if(cl)o.cls=cl;
+const nt=$('#afNote').value.trim();if(nt)o.note=nt;
+return o};
+const showPend=()=>{
+$('#admPrev').innerHTML=window.__pend.length?window.__pend.map(s=>`<div class="note" dir="ltr" style="text-align:start">✅ ${esc(PR(s))} · ${s.dir} · دخول ${s.entry} · SL ${s.sl} · TP ${TPS(s).join(' / ')} · ${s.grade}</div>`).join(''):'';
 $('#admPub').classList.toggle('hide',!window.__pend.length);
 $('#admPub').textContent=window.__editId?'حفظ التعديل':'نشر الآن';
 $('#admCancelEdit').classList.toggle('hide',!window.__editId)};
-$('#admCancelEdit').onclick=()=>{window.__editId=null;$('#admPt').value='';$('#admPrev').innerHTML='';$('#admPub').classList.add('hide');$('#admCancelEdit').classList.add('hide')};
+$('#admGo').onclick=()=>{window.__pend=[];const o=readForm();if(o)window.__pend=[o];showPend()};
+$('#admLineGo').onclick=()=>{
+const L=$('#admPt').value.split('\n').filter(x=>x.trim());
+window.__pend=L.map(parse).filter(Boolean);
+showPend();
+if(!window.__pend.length)$('#admPrev').innerHTML='<div class="note" style="color:#ff9a9a">لم يتم فهم أي سطر، راجع الصيغة.</div>'};
+$('#admCancelEdit').onclick=()=>{window.__editId=null;window.__pend=[];clearForm();$('#admPrev').innerHTML='';$('#admPub').classList.add('hide');$('#admCancelEdit').classList.add('hide')};
 $('#admPub').onclick=async()=>{
 if(window.__paused){window.toast('⏸️ النشر متوقف مؤقتاً - أوقف الإيقاف من الأسفل أولاً');return}
 const arr=window.__pend||[];if(!arr.length)return;
 if(window.__editId){const d={...arr[0]};delete d.id;try{await F.updateDoc(F.doc(db,'signals',window.__editId),d);window.toast('✅ تم حفظ التعديل')}catch(e){window.toast('تعذر الحفظ')}
 $('#admCancelEdit').onclick();return}
 let ok=0;for(const o of arr){try{const d={...o};delete d.id;await F.addDoc(F.collection(db,'signals'),d);ok++}catch(e){}}
-window.toast('✅ تم نشر '+ok+' من '+arr.length+' توصية');if(ok){$('#admPt').value='';$('#admPrev').innerHTML='';$('#admPub').classList.add('hide')}};
+window.toast('✅ تم نشر '+ok+' من '+arr.length+' توصية');if(ok){window.__pend=[];clearForm();$('#admPrev').innerHTML='';$('#admPub').classList.add('hide')}};
 F.onSnapshot(F.query(F.collection(db,'signals'),F.orderBy('time','desc'),F.limit(200)),snap=>{
 window.__admDocs={};snap.forEach(d=>window.__admDocs[d.id]={id:d.id,...d.data()});
 const arr=snap.docs.map(d=>({id:d.id,...d.data()}));
@@ -472,9 +522,13 @@ window.admClose=async(id,r)=>{try{await F.updateDoc(F.doc(db,'signals',id),r=='s
 window.admReopen=async(id)=>{try{await F.updateDoc(F.doc(db,'signals',id),{status:'open',result:F.deleteField(),closed_at:F.deleteField()});window.toast('↩️ أُعيد فتحها')}catch(e){window.toast('تعذر')}};
 window.admDel=async id=>{if(!confirm('حذف هذه التوصية نهائياً من التطبيق؟'))return;try{await F.deleteDoc(F.doc(db,'signals',id));window.toast('🗑 حُذفت')}catch(e){window.toast('تعذر الحذف')}};
 window.admEdit=id=>{const s=window.__admDocs[id];if(!s)return;
-const sym=PR(s).replace('/',''),tps=TPS(s);
-$('#admPt').value=`${sym} ${s.dir} ${s.entry} SL ${s.sl} ${tps.map((t,i)=>'TP'+(i+1)+' '+t).join(' ')} ${s.grade||'B'}${s.note?' | '+s.note:''}`;
-window.__editId=id;$('#admGo').onclick();$('#pg-admin').scrollTop=0};
+$('#afAsset').value=PR(s).replace(/[^A-Za-z0-9]/g,'');
+afDir=s.dir=='SELL'?'SELL':'BUY';$$('#afDir button').forEach(x=>x.classList.toggle('on',x.dataset.d==afDir));
+$('#afE').value=s.entry!=null?s.entry:'';$('#afSL').value=s.sl!=null?s.sl:'';
+const t=TPS(s);$('#afTP1').value=t.length>0?t[0]:'';$('#afTP2').value=t.length>1?t[1]:'';$('#afTP3').value=t.length>2?t[2]:'';
+$('#afGrade').value=(s.grade=='A'||s.grade=='C')?s.grade:'B';
+$('#afNote').value=s.note||'';
+window.__editId=id;window.__pend=[];const o=readForm();if(o)window.__pend=[o];showPend();$('#pg-admin').scrollTop=0};
 $('#delac').onclick=()=>{$('#pg-delete').classList.remove('hide');$('#delEm').value='';$('#delPw').value='';$('#delMsg').textContent=''};
 $('#delNo').onclick=()=>$('#pg-delete').classList.add('hide');
 $('#delYes').onclick=async()=>{
