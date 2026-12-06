@@ -123,6 +123,8 @@ body.light #tvf,body.light .chip{background:#eef2fa}
 <div id="tst"></div>
 <div class="hero"><b>توصيات يومية: عملات، ذهب، كريبتو، مؤشرات وأسهم</b><p>دخول ووقف خسارة وحتى ثلاثة أهداف لكل صفقة، مع ملخص يومي وأسبوعي للنتائج، وسجل شفاف لكل توصية رابحة أو خاسرة.</p></div>
 <div id="bn"></div>
+<div id="annBar" class="banner hide" style="background:#0a1f33;border-color:var(--ac);color:#9fc3ff"></div>
+<div id="pauseBar" class="banner hide">⏸️ التوصيات متوقفة مؤقتاً من الإدارة.</div>
 <div class="tabs" id="tb">
 <button data-t="feed" class="on">التوصيات</button><button data-t="sum">الملخص</button><button data-t="hist">السجل</button><button data-t="stats">الإحصائيات</button><button data-t="perf">الأداء</button><button data-t="about">حول</button>
 </div>
@@ -136,15 +138,14 @@ body.light #tvf,body.light .chip{background:#eef2fa}
 <p class="note">التوصيات هنا لأغراض تعليمية فقط وليست نصيحة استثمارية. التداول في العملات والذهب والعملات الرقمية والأسهم والمؤشرات ينطوي على مخاطر عالية وقد تخسر رأس مالك كله. النتائج السابقة لا تضمن نتائج مستقبلية. قرارك مسؤوليتك وحدك.</p>
 <h2>كيف نحسب النتائج؟</h2>
 <p class="note">R هو مقدار المخاطرة في الصفقة (المسافة بين الدخول ووقف الخسارة). الصفقة الرابحة تحسب بنسبة الهدف إلى المخاطرة، والخاسرة تحسب -1R، والملغاة لا تحسب.</p></div>
-<div class="card hide" id="adm"><h2>أداة مساعدة لتنسيق التوصيات</h2><p class="note">هذه أداة تنسيق نص فقط، وليست لوحة تحكم. لا تحتوي على أي أسرار أو صلاحيات، ويستطيع أي شخص فتحها. النشر الفعلي يتم فقط عبر تعديل signals.json في GitHub بحساب صاحب المشروع.</p>
-<p class="note">الصق التوصية، سطر لكل واحدة، مثل: <span dir="ltr">EURUSD BUY 1.0850 SL 1.0820 TP1 1.0910 TP2 1.0960 A | ملاحظة</span>. الهدفان TP2 وTP3 اختياريان، ويمكن كتابة نوع الأصل (فوركس، ذهب، كريبتو، سهم، مؤشر). انسخ الناتج وأضفه داخل signals في ملف signals.json.</p><p class="note">لتسجيل نتيجة صفقة: في signals.json غيّر <span dir="ltr">"status":"open"</span> إلى <span dir="ltr">"won"</span> أو <span dir="ltr">"lost"</span> وأضف <span dir="ltr">"result"</span> و<span dir="ltr">"closed_at"</span>.</p>
-<textarea id="pt" dir="auto"></textarea><button class="p" id="pgo">تحويل</button><button class="p hide" id="pubNow" style="margin-inline-start:6px">نشر مباشرة في التطبيق</button><textarea id="po" dir="ltr" readonly></textarea><p class="note">لمن تسجل دخولك بحساب المدير يظهر زر "نشر مباشرة": يكتب التوصيات في قاعدة البيانات فتظهر فوراً في التطبيق بدون تعديل signals.json.</p></div>
+
 </section>
 </main>
 <div id="dwrap" class="hide"><div id="dback"></div><nav id="drawer">
 <button class="du" id="duProf"><img id="duAv" class="hide" alt=""><span id="duAvP">👤</span><span style="flex:1;text-align:start"><b id="duName">مستخدم</b><small id="duMail"></small></span><span class="ed">✏️</span></button>
 <button data-pg="profile">👤 الملف الشخصي</button>
 <button data-pg="settings">⚙️ الإعدادات</button>
+<button data-pg="admin" id="dmAdmin" class="hide">🛠 لوحة التحكم</button>
 <button data-pg="chart">📈 الرسم البياني</button>
 <button data-pg="sub">⭐ الاشتراك</button>
 <button data-pg="about">ℹ️ حول التطبيق</button>
@@ -198,6 +199,20 @@ body.light #tvf,body.light .chip{background:#eef2fa}
 <div class="card"><p class="note" style="font-weight:700;color:var(--tx)">3) الخيار الأخير - هل تريد المتابعة؟</p>
 <button id="delYes" style="width:100%;border-color:#7f1d1d;color:#ff9a9a;margin-bottom:8px">نعم، احذف حسابي نهائياً</button>
 <button id="delNo" class="p" style="width:100%">إلغاء والرجوع</button></div>
+</section>
+<section class="pg hide" id="pg-admin">
+<div class="pgh"><button class="pgb">→</button><h2>لوحة التحكم</h2></div>
+<div id="admGate"></div>
+<div id="admBody" class="hide">
+<div class="card"><h3>📤 نشر توصية</h3><p class="note">سطر لكل توصية، مثل: <span dir="ltr">EURUSD BUY 1.0850 SL 1.0820 TP1 1.0910 TP2 1.0960 A | ملاحظة</span></p><textarea id="admPt" dir="auto" style="width:100%;min-height:90px"></textarea>
+<div class="row" style="margin-top:6px"><button class="p" id="admGo">معاينة</button><button class="p hide" id="admPub">نشر</button><button id="admCancelEdit" class="hide">إلغاء التعديل</button></div>
+<div id="admPrev"></div></div>
+<div class="card"><h3>📡 التوصيات المنشورة</h3><div id="admList"><div class="empty">جارٍ التحميل...</div></div></div>
+<div class="card"><h3>📊 إحصائيات</h3><div id="admStats" class="note">جارٍ التحميل...</div></div>
+<div class="card"><h3>📢 شريط إعلان</h3><textarea id="admAnn" style="width:100%;min-height:54px" placeholder="نص الإعلان الذي يظهر أعلى التطبيق..."></textarea><label class="row" style="margin:6px 0"><input type="checkbox" id="admAnnOn" style="width:auto"> إظهار الإعلان في التطبيق</label><button class="p" id="admAnnSave">حفظ الإعلان</button></div>
+<div class="card"><h3>⏸ إيقاف مؤقت</h3><label class="row"><input type="checkbox" id="admPause" style="width:auto"> إيقاف النشر وإظهار شريط "متوقف مؤقتاً" في التطبيق</label></div>
+<div class="card"><button id="admExp" style="width:100%">⬇️ تصدير نسخة احتياطية (JSON)</button></div>
+</div>
 </section>
 <footer>⚠️ لأغراض تعليمية فقط وليست نصيحة استثمارية. النتائج السابقة لا تضمن نتائج مستقبلية.</footer>
 <script>
@@ -279,9 +294,7 @@ const o={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),time:n
 if(!isNaN(tp2))o.tp2=tp2;if(!isNaN(tp3))o.tp3=tp3;if(cls)o.cls=cls;
 const note=(t.split('|')[1]||'').trim();if(note)o.note=note;
 return o}
-$('#pgo').onclick=()=>{const L=$('#pt').value.split('\n').filter(x=>x.trim());$('#po').value=L.map(l=>{const o=parse(l);return o?JSON.stringify(o):'// تعذر فهم: '+l}).join(',\n');window.__pend=L.map(parse).filter(Boolean);const pb=$('#pubNow');if(pb)pb.classList.toggle('hide',!(window.__isAdmin&&window.__pend.length))};
-$('#pubNow').onclick=()=>{if(window.publishSignals)window.publishSignals(window.__pend||[])};
-if(location.search.includes('admin'))$('#adm').classList.remove('hide');
+
 $$('#tb button').forEach(b=>b.onclick=()=>{$$('main section').forEach(e=>e.classList.toggle('hide',e.id!=b.dataset.t));$$('#tb button').forEach(x=>x.classList.toggle('on',x==b))});
 let MT=0;
 function load(first){fetch('signals.json',{cache:'no-store'}).then(r=>{const m={cached:r.headers.get('X-From-Cache')=='1',date:r.headers.get('date')};return r.json().then(d=>{draw(d,m);const sg=d.signals||[],mx=sg.length?Math.max.apply(null,sg.map(TS)):0,th=first?(+localStorage.getItem('sx_mt')||0):MT;if(th>0&&mx>th){const nw=sg.find(s=>TS(s)==mx);if(nw)toast('📈 توصية جديدة: '+PR(nw)+' '+(nw.dir=='BUY'?'شراء':'بيع'))}MT=mx;localStorage.setItem('sx_mt',mx)})}).catch(()=>{if(first)$('#flist').innerHTML='<div class="empty">تعذر تحميل التوصيات. تأكد من الاتصال بالإنترنت.</div>'})}
@@ -311,13 +324,16 @@ else if(o&&o.status=='open'&&s.status=='cancelled')notify('⛔ '+PR(s)+' أُل�
 else if(o&&o.status==s.status&&o.result!=s.result&&s.result)notify('📊 تحديث '+PR(s)+': '+s.result)}
 prev[s.id]=s});
 },e=>{});
+F.onSnapshot(F.collection(db,'settings'),ss=>{let ann=null,paused=false;ss.forEach(d=>{const v=d.data();if(d.id=='announcement')ann=v;if(d.id=='config')paused=!!v.paused});
+window.__paused=paused;const ab=$('#annBar');if(ann&&ann.active&&ann.text){ab.textContent=ann.text;ab.classList.remove('hide')}else ab.classList.add('hide');
+$('#pauseBar').classList.toggle('hide',!paused)},e=>{});
 }catch(e){}})();
 const setTH=t=>{localStorage.setItem('sx_theme',t);document.body.classList.toggle('light',t=='light');const d=$('#thD'),l=$('#thL');if(d){d.classList.toggle('on',t!='light');l.classList.toggle('on',t=='light')}};
 setTH(localStorage.getItem('sx_theme')||'dark');
 $('#thD').onclick=()=>setTH('dark');$('#thL').onclick=()=>setTH('light');
 $('#menu').onclick=()=>$('#dwrap').classList.remove('hide');
 $('#dback').onclick=()=>$('#dwrap').classList.add('hide');
-$$('#drawer button[data-pg]').forEach(b=>b.onclick=()=>{$('#dwrap').classList.add('hide');if(b.dataset.pg=='chart'){openChart($('#tvSym').value||'EURUSD')}else{$('#pg-'+b.dataset.pg).classList.remove('hide');if(b.dataset.pg=='profile'&&window.loadProf)window.loadProf()}});
+$$('#drawer button[data-pg]').forEach(b=>b.onclick=()=>{$('#dwrap').classList.add('hide');if(b.dataset.pg=='chart'){openChart($('#tvSym').value||'EURUSD')}else{$('#pg-'+b.dataset.pg).classList.remove('hide');if(b.dataset.pg=='profile'&&window.loadProf)window.loadProf();if(b.dataset.pg=='admin'&&window.loadAdmin)window.loadAdmin()}});
 $$('.pgb').forEach(b=>b.onclick=()=>b.closest('.pg').classList.add('hide'));
 $('#news').onclick=()=>window.open('https://sa.investing.com/economic-calendar/','_blank','noopener');
 $('#charts').onclick=()=>openChart($('#tvSym').value||'EURUSD');
@@ -388,8 +404,8 @@ $('#pfInfo').textContent=[PROF.country,PROF.phone].filter(Boolean).join(' · ');
 };
 window.loadProf=paint;
 Au.onAuthStateChanged(auth,async u=>{
-if(!u)return;
-window.__isAdmin=u.uid=='FSL0rccHWbbrrTsGwuqFOflTlwr1';if(window.__isAdmin)$('#adm').classList.remove('hide');
+if(!u){const dm=$('#dmAdmin');if(dm)dm.classList.add('hide');return}
+window.__isAdmin=u.uid=='FSL0rccHWbbrrTsGwuqFOflTlwr1';$('#dmAdmin').classList.toggle('hide',!window.__isAdmin);
 $('#duMail').textContent=u.email||'';
 try{const s=await F.getDoc(F.doc(db,'users',u.uid));PROF=s.exists()?s.data():{}}catch(e){PROF={}}
 paint();
@@ -407,12 +423,58 @@ const name=$('#pfName').value.trim().slice(0,60);
 try{const d={name};if(PHOTO)d.photo=PHOTO;await F.updateDoc(F.doc(db,'users',u.uid),d);PROF.name=name;if(PHOTO)PROF.photo=PHOTO;paint();window.toast('✅ تم حفظ الملف الشخصي')}catch(e){window.toast('تعذر الحفظ، حاول مرة أخرى')}
 };
 $('#lout').onclick=async()=>{try{await Au.signOut(auth)}catch(e){}};
-window.publishSignals=async arr=>{
-const u=auth.currentUser;
-if(!u||u.uid!='FSL0rccHWbbrrTsGwuqFOflTlwr1'){window.toast('النشر المباشر متاح لحساب المدير فقط');return}
-let ok=0;
-for(const o of arr){try{const d={...o};delete d.id;await F.addDoc(F.collection(db,'signals'),d);ok++}catch(e){}}
-window.toast('✅ تم نشر '+ok+' من '+arr.length+' توصية')};
+
+const ADMIN_UID='FSL0rccHWbbrrTsGwuqFOflTlwr1';
+window.loadAdmin=()=>{
+const u=auth.currentUser,g=$('#admGate'),b=$('#admBody');
+if(!u){g.innerHTML='<div class="card"><p class="note">سجّل دخولك بحساب المدير أولاً (شاشة الدخول تظهر تلقائياً عند فتح التطبيق)، ثم افتح لوحة التحكم من القائمة.</p></div>';b.classList.add('hide');return}
+if(u.uid!=ADMIN_UID){g.innerHTML='<div class="card"><p class="note">هذا الحساب ليس حساب المدير. لوحة التحكم متاحة لحساب المدير فقط.</p></div>';b.classList.add('hide');return}
+g.innerHTML='';b.classList.remove('hide');admWire()};
+let ADMW=false;window.__editId=null;window.__admDocs={};
+const ISOZ=()=>new Date().toISOString().replace(/\.\d+Z$/,'Z');
+function admWire(){if(ADMW)return;ADMW=true;
+$('#admGo').onclick=()=>{
+const L=$('#admPt').value.split('\n').filter(x=>x.trim());
+window.__pend=L.map(parse).filter(Boolean);
+$('#admPrev').innerHTML=window.__pend.length?window.__pend.map(s=>`<div class="note" dir="ltr" style="text-align:start">✅ ${esc(PR(s))} · ${s.dir} · دخول ${s.entry} · SL ${s.sl} · TP ${TPS(s).join(' / ')} · ${s.grade}</div>`).join(''):'<div class="note" style="color:#ff9a9a">لم يتم فهم أي سطر، راجع الصيغة.</div>';
+$('#admPub').classList.toggle('hide',!window.__pend.length);
+$('#admPub').textContent=window.__editId?'حفظ التعديل':'نشر الآن';
+$('#admCancelEdit').classList.toggle('hide',!window.__editId)};
+$('#admCancelEdit').onclick=()=>{window.__editId=null;$('#admPt').value='';$('#admPrev').innerHTML='';$('#admPub').classList.add('hide');$('#admCancelEdit').classList.add('hide')};
+$('#admPub').onclick=async()=>{
+if(window.__paused){window.toast('⏸️ النشر متوقف مؤقتاً - أوقف الإيقاف من الأسفل أولاً');return}
+const arr=window.__pend||[];if(!arr.length)return;
+if(window.__editId){const d={...arr[0]};delete d.id;try{await F.updateDoc(F.doc(db,'signals',window.__editId),d);window.toast('✅ تم حفظ التعديل')}catch(e){window.toast('تعذر الحفظ')}
+$('#admCancelEdit').onclick();return}
+let ok=0;for(const o of arr){try{const d={...o};delete d.id;await F.addDoc(F.collection(db,'signals'),d);ok++}catch(e){}}
+window.toast('✅ تم نشر '+ok+' من '+arr.length+' توصية');if(ok){$('#admPt').value='';$('#admPrev').innerHTML='';$('#admPub').classList.add('hide')}};
+F.onSnapshot(F.query(F.collection(db,'signals'),F.orderBy('time','desc'),F.limit(200)),snap=>{
+window.__admDocs={};snap.forEach(d=>window.__admDocs[d.id]={id:d.id,...d.data()});
+const arr=snap.docs.map(d=>({id:d.id,...d.data()}));
+let w=0,l=0,o=0;arr.forEach(s=>{if(s.status=='open')o++;else if(s.status=='won')w++;else if(s.status=='lost')l++});
+$('#admList').innerHTML=arr.length?arr.map(s=>{
+const tps=TPS(s);
+const btns=s.status=='open'?tps.map((t,i)=>`<button style="padding:4px 8px;font-size:13px" onclick="admClose('${s.id}','tp${i+1}')">TP${i+1} ✅</button>`).join(' ')+` <button style="padding:4px 8px;font-size:13px" onclick="admClose('${s.id}','sl')">SL 🛑</button>`:`<button style="padding:4px 8px;font-size:13px" onclick="admReopen('${s.id}')">↩️ إعادة فتح</button>`;
+return `<div class="sr" style="flex-wrap:wrap;gap:4px"><span>${esc(PR(s))} <span class="${s.dir=='BUY'?'buy':'sell'}">${s.dir=='BUY'?'شراء':'بيع'}</span> <span class="${s.status=='open'?'open':s.status=='won'?'won':s.status=='lost'?'lost':'cancelled'}">${({open:'مفتوحة',won:'رابحة',lost:'خاسرة',cancelled:'ملغاة'})[s.status]||s.status}</span></span>${btns}<button style="padding:4px 8px;font-size:13px" onclick="admEdit('${s.id}')">✏️</button><button style="padding:4px 8px;font-size:13px" onclick="admDel('${s.id}')">🗑</button></div>`}).join(''):'<div class="empty">لا توجد توصيات منشورة بعد</div>';
+window.__admCounts={total:arr.length,o,w,l};
+renderAdmStats()},e=>{$('#admList').innerHTML='<div class="empty">تعذر تحميل التوصيات</div>'});
+function renderAdmStats(){const c=window.__admCounts||{total:0,o:0,w:0,l:0},uc=window.__admUsers;
+$('#admStats').innerHTML=`المستخدمون المسجلون: <b>${uc==null?'...':uc}</b> · التوصيات المنشورة: <b>${c.total}</b> · مفتوحة: <b>${c.o}</b> · رابحة: <b>${c.w}</b> · خاسرة: <b>${c.l}</b>`}
+F.getDocs(F.collection(db,'users')).then(s=>{window.__admUsers=s.size;renderAdmStats()}).catch(e=>{window.__admUsers='غير متاح';renderAdmStats()});
+F.getDoc(F.doc(db,'settings','announcement')).then(d=>{if(d.exists()){const v=d.data();$('#admAnn').value=v.text||'';$('#admAnnOn').checked=!!v.active}}).catch(e=>{});
+$('#admAnnSave').onclick=async()=>{try{await F.setDoc(F.doc(db,'settings','announcement'),{text:$('#admAnn').value.trim(),active:$('#admAnnOn').checked},{merge:true});window.toast('✅ تم حفظ الإعلان')}catch(e){window.toast('تعذر حفظ الإعلان')}};
+F.getDoc(F.doc(db,'settings','config')).then(d=>{if(d.exists())$('#admPause').checked=!!d.data().paused}).catch(e=>{});
+$('#admPause').onchange=async()=>{try{await F.setDoc(F.doc(db,'settings','config'),{paused:$('#admPause').checked},{merge:true});window.toast($('#admPause').checked?'⏸️ تم إيقاف النشر مؤقتاً':'▶️ تم استئناف النشر')}catch(e){window.toast('تعذر الحفظ')}};
+$('#admExp').onclick=async()=>{try{const s=await F.getDocs(F.query(F.collection(db,'signals'),F.orderBy('time','desc'),F.limit(500)));const arr=s.docs.map(d=>({id:d.id,...d.data()}));const js=JSON.stringify({exported_at:ISOZ(),count:arr.length,signals:arr},null,1);
+try{const bl=new Blob([js],{type:'application/json'}),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download='signals-backup.json';a.click();URL.revokeObjectURL(u);window.toast('✅ تم تنزيل النسخة الاحتياطية')}catch(e){await navigator.clipboard.writeText(js);window.toast('✅ تم نسخ النسخة الاحتياطية')}}catch(e){window.toast('تعذر التصدير')}};
+}
+window.admClose=async(id,r)=>{try{await F.updateDoc(F.doc(db,'signals',id),r=='sl'?{status:'lost',result:'sl',closed_at:ISOZ()}:{status:'won',result:r,closed_at:ISOZ()});window.toast('✅ أُغلقت بنتيجة '+r.toUpperCase())}catch(e){window.toast('تعذر الإغلاق')}};
+window.admReopen=async(id)=>{try{await F.updateDoc(F.doc(db,'signals',id),{status:'open',result:F.deleteField(),closed_at:F.deleteField()});window.toast('↩️ أُعيد فتحها')}catch(e){window.toast('تعذر')}};
+window.admDel=async id=>{if(!confirm('حذف هذه التوصية نهائياً من التطبيق؟'))return;try{await F.deleteDoc(F.doc(db,'signals',id));window.toast('🗑 حُذفت')}catch(e){window.toast('تعذر الحذف')}};
+window.admEdit=id=>{const s=window.__admDocs[id];if(!s)return;
+const sym=PR(s).replace('/',''),tps=TPS(s);
+$('#admPt').value=`${sym} ${s.dir} ${s.entry} SL ${s.sl} ${tps.map((t,i)=>'TP'+(i+1)+' '+t).join(' ')} ${s.grade||'B'}${s.note?' | '+s.note:''}`;
+window.__editId=id;$('#admGo').onclick();$('#pg-admin').scrollTop=0};
 $('#delac').onclick=()=>{$('#pg-delete').classList.remove('hide');$('#delEm').value='';$('#delPw').value='';$('#delMsg').textContent=''};
 $('#delNo').onclick=()=>$('#pg-delete').classList.add('hide');
 $('#delYes').onclick=async()=>{
