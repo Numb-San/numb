@@ -1,5 +1,4 @@
 import { firebaseConfig } from './firebase-config.js';
-// >>> الصق معرف المشرف (UID) هنا بدل FSL0rccHWbbrrTsGwuqFOflTlwr1 مع الإبقاء على علامتي التنصيص <<<
 const ADMIN_UID = 'FSL0rccHWbbrrTsGwuqFOflTlwr1';
 const V = '10.12.2';
 const B = 'https://www.gstatic.com/firebasejs/' + V + '/';
@@ -29,14 +28,14 @@ const ERR = {
 function msg(e){ return ERR[e && e.code] || ('حدث خطأ: ' + ((e && e.code) || e)); }
 function css(){
 var s = document.createElement('style');
-s.textContent = '#ax{position:fixed;inset:0;background:#0b1220;z-index:99;overflow:auto;padding:16px;color:#eef3fa;font-family:inherit}'
+s.textContent = '#ax{position:fixed;inset:0;background:#000000;z-index:99;overflow:auto;padding:16px;color:#eef3fa;font-family:inherit}'
 + '#ax .bx{max-width:420px;margin:20px auto}#ax h2{text-align:center;font-size:22px}'
-+ '#ax input,#ax select{width:100%;margin:6px 0;padding:12px;font:inherit;font-size:16px;color:#eef3fa;background:#0d1627;border:1px solid #30425f;border-radius:12px}'
++ '#ax input,#ax select{width:100%;margin:6px 0;padding:12px;font:inherit;font-size:16px;color:#eef3fa;background:#161619;border:1px solid #26262b;border-radius:12px}'
 + '#ax button{width:100%;margin:8px 0;padding:13px;font:inherit;font-size:17px;font-weight:700;border:0;border-radius:12px;background:#3b82f6;color:#fff}'
-+ '#ax .t{display:flex;gap:6px}#ax .t button{background:#0d1627;border:1px solid #30425f}#ax .t button.on{background:#3b82f6}'
++ '#ax .t{display:flex;gap:6px}#ax .t button{background:#161619;border:1px solid #26262b}#ax .t button.on{background:#3b82f6}'
 + '#ax .ph{display:flex;gap:6px;direction:ltr}#ax .ph select{width:55%;direction:rtl;padding:12px 6px}#ax .ph input{width:45%}#ax .e{color:#ff9a9a;min-height:22px;font-size:14px}'
 + '#ax .s{color:#9fb0c9;font-size:13px;line-height:1.6}#ax label{font-size:14px;color:#b4c2d9}'
-+ '#ax a{color:#6aa6ff}.axb{font-size:13px;padding:6px 10px;margin-inline-start:6px;border-radius:10px;border:1px solid #30425f;background:#0d1627;color:#eef3fa;text-decoration:none}';
++ '#ax a{color:#6aa6ff}.axb{font-size:13px;padding:6px 10px;margin-inline-start:6px;border-radius:10px;border:1px solid #26262b;background:#161619;color:#eef3fa;text-decoration:none}';
 document.head.appendChild(s);
 }
 function overlay(){
@@ -115,7 +114,6 @@ if(!h || !user) return;
 var s = document.createElement('span');
 s.id = 'axBar';
 var html = '';
-if(user.uid == ADMIN_UID) html += '<a class="axb" href="admin.html">لوحة التحكم</a>';
 html += '<a class="axb" href="#" id="axO">خروج</a>';
 s.innerHTML = html;
 h.appendChild(s);
