@@ -1,0 +1,9 @@
+{
+  "sample": true,
+  "signals": [
+    {"id":"s1","ts":1796540000000,"pair":"EUR/USD","dir":"BUY","entry":1.085,"sl":1.082,"tp":1.091,"grade":"A","status":"open","note":"مثال تجريبي: بيانات أمريكية ضعيفة تضغط على الدولار."},
+    {"id":"s2","ts":1796450000000,"pair":"XAU/USD","dir":"SELL","entry":2700,"sl":2710,"tp":2670,"grade":"B","status":"open","note":"مثال تجريبي: الذهب عند مقاومة قوية."},
+    {"id":"s3","ts":1796360000000,"pair":"EUR/USD","dir":"SELL","entry":1.09,"sl":1.093,"tp":1.084,"grade":"B","status":"won","note":"مثال تجريبي."},
+    {"id":"s4","ts":1796270000000,"pair":"XAU/USD","dir":"BUY","entry":2650,"sl":2640,"tp":2680,"grade":"C","status":"lost","note":"مثال تجريبي."}
+  ]
+}
