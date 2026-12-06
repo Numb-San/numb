@@ -35,7 +35,8 @@ button.on,button.p{background:var(--ac);border-color:var(--ac);font-weight:700}
 .st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 6px;text-align:center}
 .st b{display:block;font-size:24px}.st span{font-size:13px;color:var(--mut)}
 .hide{display:none}.empty{text-align:center;color:var(--mut);padding:26px}
-textarea{width:100%;min-height:90px}footer{position:fixed;bottom:0;left:0;right:0;background:#0b1220;border-top:1px solid var(--line);color:#aebbd1;font-size:12px;text-align:center;padding:7px 12px;line-height:1.5}
+textarea{width:100%;min-height:90px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#0b1220;border-top:1px solid var(--line);color:#aebbd1;font-size:12px;text-align:center;padding:7px 12px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -71,7 +72,8 @@ const card=s=>`<div class="card"><div class="row"><span class="pair">${esc(s.pai
 ${s.note?`<div class="note">${esc(s.note)}</div>`:''}<div class="note">${s.status=='open'?'':'النتيجة: <bdi dir="ltr">'+R(s).toFixed(1)+'R</bdi> · '}${new Date(s.ts).toLocaleDateString('ar')}</div></div>`;
 let SMP=true;
 function draw(d,m){
-const S=(d.signals||[]).sort((a,b)=>b.ts-a.ts),smp=d.sample!==false;SMP=smp;const tm=new Date((m&&m.date)||Date.now()).toLocaleString('ar');$('#bn').innerHTML=(m&&m.cached?`<div class="banner" style="background:#3a0f0f;border-color:#ef4444;color:#ff9a9a">📴 أنت غير متصل بالإنترنت. هذه آخر نسخة محفوظة بتاريخ ${tm}. قد تكون الأسعار ومستويات الدخول قديمة، لا تعتمد عليها.</div>`:`<div class="note" style="text-align:center">آخر تحديث للتوصيات: ${tm}</div>`)+(smp?'<div class="banner">⚠️ تجريبي (Demo): البيانات المعروضة أمثلة للتصميم فقط، وليست توصيات حقيقية ولا سجل نتائج.</div>':'');
+const S=(d.signals||[]).sort((a,b)=>b.ts-a.ts),smp=d.sample!==false;SMP=smp;const tm=new Date((m&&m.date)||Date.now()).toLocaleString('ar');
+$('#bn').innerHTML=(m&&m.cached?`<div class="banner" style="background:#3a0f0f;border-color:#ef4444;color:#ff9a9a">📴 أنت غير متصل بالإنترنت. هذه آخر نسخة محفوظة بتاريخ ${tm}. قد تكون الأسعار ومستويات الدخول قديمة، لا تعتمد عليها.</div>`:`<div class="note" style="text-align:center">آخر تحديث للتوصيات: ${tm}</div>`)+(smp?'<div class="banner">⚠️ تجريبي (Demo): البيانات المعروضة أمثلة للتصميم فقط، وليست توصيات حقيقية ولا سجل نتائج.</div>':'');
 const op=S.filter(s=>s.status=='open'),cl=S.filter(s=>s.status!='open');
 $('#feed').innerHTML=op.length?op.map(card).join(''):'<div class="empty">لا توجد توصيات مفتوحة الآن</div>';
 $('#hist').innerHTML=cl.length?cl.map(card).join(''):'<div class="empty">لا يوجد سجل بعد</div>';
@@ -95,5 +97,6 @@ let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('#in
 $('#inst').onclick=()=>ip&&ip.prompt();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
+<script type="module" src="auth.js"></script>
 </body>
 </html>
