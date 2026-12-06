@@ -386,7 +386,7 @@ M.onMessage(mg,p=>{const n=p.notification||{};window.toast('📈 '+(n.title||'ت
 import { firebaseConfig } from './firebase-config.js';
 try{
 if(String(firebaseConfig.apiKey).startsWith('PASTE'))throw 0;
-const B='https://www.gstatic.com/firebasejs/__FV__/';
+const B='https://www.gstatic.com/firebasejs/10.12.2/';
 const A=await import(B+'firebase-app.js');
 const F=await import(B+'firebase-firestore.js');
 const Au=await import(B+'firebase-auth.js');
