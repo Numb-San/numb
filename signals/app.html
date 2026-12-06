@@ -3,51 +3,106 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="icon-v2-512.png.jpg">
 <link rel="apple-touch-icon" href="icon-v2-512.png.jpg">
 <title>Signal X Zone</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0b1220;--card:#131d33;--line:#30425f;--tx:#eef3fa;--mut:#9fb0c9;--up:#26d466;--dn:#f26363;--ac:#3b82f6;--gd:#f5b301}
+:root{--bg:#000000;--card:#101013;--line:#26262b;--tx:#eef3fa;--mut:#9fb0c9;--up:#26d466;--dn:#f26363;--ac:#3b82f6;--gd:#f5b301}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font-size:17px;font-family:Tajawal,"Segoe UI",Tahoma,system-ui,sans-serif;padding-bottom:80px}
 header{padding:14px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;display:flex;justify-content:space-between;align-items:center}
 h1{font-size:20px;margin:0}h2{font-size:18px;margin:4px 0 10px}
 main{max-width:640px;margin:auto;padding:12px}
-.hero{background:linear-gradient(135deg,#1a2b4d,#0f1829);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.hero{background:linear-gradient(135deg,#1b1b20,#101013);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
 .hero p{margin:6px 0 0;color:var(--mut);font-size:15px;line-height:1.7}
 .banner{background:#3a2a05;border:1px solid var(--gd);color:var(--gd);border-radius:12px;padding:10px;margin-bottom:12px;font-size:14px;font-weight:700;text-align:center}
 .tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}.tabs button{flex:1;white-space:nowrap}
-button,textarea{font:inherit;color:var(--tx);background:#0d1627;border:1px solid #2d3f5e;border:1px solid var(--line);border-radius:10px;padding:9px;cursor:pointer}
+button,textarea{font:inherit;color:var(--tx);background:#161619;border:1px solid #2a2a30;border:1px solid var(--line);border-radius:10px;padding:9px;cursor:pointer}
 button.on,button.p{background:var(--ac);border-color:var(--ac);font-weight:700}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .pair{font-weight:800;font-size:19px}.buy{color:var(--up);font-weight:800}.sell{color:var(--dn);font-weight:800}
 .g{display:inline-block;padding:2px 10px;border-radius:8px;background:var(--gd);color:#000;font-weight:800;font-size:14px}
-.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0;text-align:center;direction:ltr}
-.lv div{background:#0d1627;border:1px solid #2d3f5e;border-radius:999px;padding:9px 4px;font-size:17px;font-weight:700}.lv small{display:block;color:var(--mut);font-size:11px;font-weight:400}
+.lv{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:5px;margin:10px 0;text-align:center;direction:ltr}
+.lv div{background:#161619;border:1px solid #2a2a30;border-radius:999px;padding:5px 2px;font-size:14px;font-weight:700}.lv small{display:block;color:var(--mut);font-size:10px;font-weight:400}
 .note{color:var(--mut);font-size:14px;margin:6px 0;line-height:1.6}
-.tag{font-size:13px;padding:2px 10px;border-radius:8px;border:1px solid currentColor;font-weight:700}
+.tag{font-size:13px;padding:2px 10px;border-radius:8px;border:1px solid currentColor;font-weight:700;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .open{color:#6aa6ff}.won{color:var(--up)}.lost{color:var(--dn)}.cancelled{color:var(--mut)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .st{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 6px;text-align:center}
 .st b{display:block;font-size:24px}.st span{font-size:13px;color:var(--mut)}
-.hide{display:none}.empty{text-align:center;color:var(--mut);padding:26px}
+.hide{display:none!important}.empty{text-align:center;color:var(--mut);padding:26px}
 textarea{width:100%;min-height:90px}
-footer{position:fixed;bottom:0;left:0;right:0;background:#0b1220;border-top:1px solid var(--line);color:#aebbd1;font-size:12px;text-align:center;padding:7px 12px;line-height:1.5}
-#spx{position:fixed;inset:0;background:#0a0e1a;z-index:1000;display:flex;align-items:center;justify-content:center;pointer-events:none;animation:spxOut .65s ease-in-out 2.1s forwards}
+footer{position:fixed;bottom:0;left:0;right:0;background:#000000;border-top:1px solid var(--line);color:#aebbd1;font-size:12px;text-align:center;padding:7px 12px;line-height:1.5}
+#spx{position:fixed;inset:0;background:#000000;z-index:1000;display:flex;align-items:center;justify-content:center;pointer-events:none;animation:spxOut .65s ease-in-out 2.1s forwards}
 #spx .w{position:relative;animation:spxIn .8s cubic-bezier(.22,1,.36,1) both}
 #spx svg{display:block;width:min(74vw,320px);height:auto;overflow:visible}
 #spx .pl{stroke-dasharray:700;stroke-dashoffset:700;transform-box:fill-box;transform-origin:center;animation:spxDraw .7s ease-out .1s forwards,spxBeat 1s ease-in-out .85s infinite}
-#spx .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(30px,9vw,46px);direction:ltr;text-shadow:0 2px 14px #0a0e1a,0 0 5px #0a0e1a;opacity:0;transform:translateY(12px) scale(.94);filter:blur(5px);animation:spxWm .85s cubic-bezier(.22,1,.36,1) .35s forwards}
+#spx .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(30px,9vw,46px);direction:ltr;text-shadow:0 2px 14px #000000,0 0 5px #000000;opacity:0;transform:translateY(12px) scale(.94);filter:blur(5px);animation:spxWm .85s cubic-bezier(.22,1,.36,1) .35s forwards}
 #spx .wm .x{color:#f43f5e}
 @keyframes spxDraw{to{stroke-dashoffset:0}}
 @keyframes spxBeat{0%,100%{transform:scale(1);filter:drop-shadow(0 0 5px rgba(59,130,246,.55))}30%{transform:scale(1.05);filter:drop-shadow(0 0 17px rgba(244,63,94,.8))}45%{transform:scale(.985)}60%{transform:scale(1.025);filter:drop-shadow(0 0 12px rgba(59,130,246,.7))}}
 @keyframes spxWm{to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes spxIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
 @keyframes spxOut{to{opacity:0;visibility:hidden}}
+.cls{font-size:12px;padding:1px 8px;border-radius:8px;background:#1b1b20;color:#9fc3ff;font-weight:700}
+.sm{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.sm h3{margin:0 0 8px;font-size:16px}
+.smc{display:flex;gap:8px;margin-bottom:8px}
+.smc>div{flex:1;background:#161619;border:1px solid #2a2a30;border-radius:10px;padding:8px;text-align:center;font-size:14px;color:var(--mut)}
+.smc b{display:block;font-size:20px;color:var(--tx)}
+.sr{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 2px;border-top:1px solid #1c2a44;font-size:15px}
+.sr .dt{color:var(--mut);font-size:13px;white-space:nowrap}
+.sr .w{color:var(--up)}.sr .l{color:var(--dn)}
+.sm h4{margin:10px 0 4px;font-size:14px;color:var(--mut)}
+.lv small.lsl{color:var(--dn);font-weight:700}
+.lv small.ltp{color:var(--up);font-weight:700}
+.dot{display:inline-block;width:9px;height:9px;min-width:9px;border-radius:50%}
+.dot.dg{background:var(--up);box-shadow:0 0 6px rgba(38,212,102,.7)}
+.dot.dr{background:var(--dn);box-shadow:0 0 6px rgba(242,99,99,.7)}
+.tag.closed{color:var(--mut)}
+.srate{margin-top:10px;padding-top:8px;border-top:1px solid #1c2a44;text-align:center;font-weight:800;color:var(--ac)}
+.ic{width:18px;height:18px;vertical-align:-4px}
+#tst{position:fixed;top:54px;right:12px;left:12px;margin:auto;max-width:430px;background:#0d2a17;border:1px solid var(--up);color:#b9f6cf;border-radius:12px;padding:10px;text-align:center;font-weight:700;z-index:900;display:none}
+input{font:inherit;color:var(--tx);background:#161619;border:1px solid var(--line);border-radius:10px;padding:9px}
+#dwrap{position:fixed;inset:0;z-index:70}
+#dback{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+#drawer{position:absolute;top:0;bottom:0;right:0;width:min(78vw,300px);background:var(--card);border-inline-start:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:6px;overflow:auto}
+#drawer>button{text-align:start;padding:12px;font-size:16px}
+.du{display:flex;gap:12px;align-items:center;width:100%;padding:12px;margin-bottom:10px;text-align:start}
+.du img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#1b1b20}
+#duAvP{width:64px;height:64px;border-radius:50%;background:#1b1b20;display:inline-flex;align-items:center;justify-content:center;font-size:32px}
+.du b{font-size:17px}
+.du small{display:block;color:var(--mut);font-size:12px;direction:ltr;text-align:start}
+.du .ed{color:var(--mut);font-size:14px}
+.pg{position:fixed;inset:0;background:var(--bg);z-index:60;overflow:auto;padding:12px 12px 80px;max-width:640px;margin:auto;left:0;right:0}
+.pgh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.pgb{font-size:18px;padding:6px 12px}
+.pfav{width:84px;height:84px;border-radius:50%;object-fit:cover;background:#1b1b20;display:inline-flex;align-items:center;justify-content:center;font-size:40px;margin-bottom:8px}
+.lb{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+#pfName{width:100%;margin-bottom:8px}
+.lnk{width:100%;text-align:start}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;position:relative}
+.plan .tag{position:absolute;top:14px;inset-inline-end:14px}
+body.light{--bg:#f4f6fb;--card:#ffffff;--line:#d9e2f0;--tx:#16233d;--mut:#5a6b88}
+body.light .hero{background:linear-gradient(135deg,#e3ebfa,#f2f6fd)}
+body.light .lv div,body.light .smc>div,body.light input,body.light textarea{background:#eef2fa;border-color:#d9e2f0}
+body.light button{background:#eef2fa;color:var(--tx);border-color:#c9d6ea}
+body.light button.on,body.light button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+body.light footer{background:#f4f6fb;color:#5a6b88}
+body.light .cls{background:#dbe7ff;color:#1d4ed8}
+body.light .sr,body.light .srate{border-color:#e3e9f5}
+body.light #duAvP,body.light .pfav,body.light .du img{background:#dbe7ff}
+.ppl{color:var(--up);font-weight:700;font-size:14px;margin:8px 0 2px}
+.chip{display:inline-block;padding:6px 12px;margin:3px;border-radius:999px;font-size:14px}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+body.light .chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.tvbtn{padding:2px 8px;font-size:13px}
+#tvf{background:#161619}
+body.light #tvf,body.light .chip{background:#eef2fa}
 </style>
 </head>
 <body>
@@ -63,62 +118,319 @@ footer{position:fixed;bottom:0;left:0;right:0;background:#0b1220;border-top:1px 
 </div>
 </div>
 <script>setTimeout(function(){var s=document.getElementById('spx');if(s)s.remove()},3000)</script>
-<header><h1 dir="ltr">Signal X Zone</h1><button id="inst" class="hide p">تثبيت</button></header>
+<header><h1 dir="ltr">Signal X Zone</h1><span><button id="menu" aria-label="القائمة" style="font-size:20px;padding:6px 12px">☰</button> <button id="bell" class="hide">🔔 إشعارات</button> <button id="inst" class="hide p">تثبيت</button></span></header>
 <main>
-<div class="hero"><b>توصيات يومية على EUR/USD والذهب</b><p>دخول ووقف خسارة وهدف لكل صفقة، مع ملخص الأخبار، وسجل نتائج شفاف لكل توصية رابحة أو خاسرة.</p></div>
+<div id="tst"></div>
+<div class="hero"><b>توصيات يومية: عملات، ذهب، كريبتو، مؤشرات وأسهم</b><p>دخول ووقف خسارة وحتى ثلاثة أهداف لكل صفقة، مع ملخص يومي وأسبوعي للنتائج، وسجل شفاف لكل توصية رابحة أو خاسرة.</p></div>
 <div id="bn"></div>
 <div class="tabs" id="tb">
-<button data-t="feed" class="on">التوصيات</button><button data-t="hist">السجل</button><button data-t="stats">الإحصائيات</button><button data-t="about">حول</button>
+<button data-t="feed" class="on">التوصيات</button><button data-t="sum">الملخص</button><button data-t="hist">السجل</button><button data-t="stats">الإحصائيات</button><button data-t="perf">الأداء</button><button data-t="about">حول</button>
 </div>
-<section id="feed"></section>
+<section id="feed"><div id="fchips" style="margin-bottom:8px"></div><div id="flist"></div></section>
+<section id="sum" class="hide"></section>
 <section id="hist" class="hide"></section>
 <section id="stats" class="hide"></section>
+<section id="perf" class="hide"></section>
 <section id="about" class="hide">
 <div class="card"><h2>إخلاء مسؤولية</h2>
-<p class="note">التوصيات هنا لأغراض تعليمية فقط وليست نصيحة استثمارية. التداول في الفوركس والذهب ينطوي على مخاطر عالية وقد تخسر رأس مالك كله. النتائج السابقة لا تضمن نتائج مستقبلية. قرارك مسؤوليتك وحدك.</p>
+<p class="note">التوصيات هنا لأغراض تعليمية فقط وليست نصيحة استثمارية. التداول في العملات والذهب والعملات الرقمية والأسهم والمؤشرات ينطوي على مخاطر عالية وقد تخسر رأس مالك كله. النتائج السابقة لا تضمن نتائج مستقبلية. قرارك مسؤوليتك وحدك.</p>
 <h2>كيف نحسب النتائج؟</h2>
 <p class="note">R هو مقدار المخاطرة في الصفقة (المسافة بين الدخول ووقف الخسارة). الصفقة الرابحة تحسب بنسبة الهدف إلى المخاطرة، والخاسرة تحسب -1R، والملغاة لا تحسب.</p></div>
 <div class="card hide" id="adm"><h2>أداة مساعدة لتنسيق التوصيات</h2><p class="note">هذه أداة تنسيق نص فقط، وليست لوحة تحكم. لا تحتوي على أي أسرار أو صلاحيات، ويستطيع أي شخص فتحها. النشر الفعلي يتم فقط عبر تعديل signals.json في GitHub بحساب صاحب المشروع.</p>
-<p class="note">الصق التوصية، سطر لكل واحدة، مثل: <span dir="ltr">EURUSD BUY 1.0850 SL 1.0820 TP 1.0910 A | ملاحظة</span>. انسخ الناتج وأضفه داخل signals في ملف signals.json.</p>
-<textarea id="pt" dir="auto"></textarea><button class="p" id="pgo">تحويل</button><textarea id="po" dir="ltr" readonly></textarea></div>
+<p class="note">الصق التوصية، سطر لكل واحدة، مثل: <span dir="ltr">EURUSD BUY 1.0850 SL 1.0820 TP1 1.0910 TP2 1.0960 A | ملاحظة</span>. الهدفان TP2 وTP3 اختياريان، ويمكن كتابة نوع الأصل (فوركس، ذهب، كريبتو، سهم، مؤشر). انسخ الناتج وأضفه داخل signals في ملف signals.json.</p><p class="note">لتسجيل نتيجة صفقة: في signals.json غيّر <span dir="ltr">"status":"open"</span> إلى <span dir="ltr">"won"</span> أو <span dir="ltr">"lost"</span> وأضف <span dir="ltr">"result"</span> و<span dir="ltr">"closed_at"</span>.</p>
+<textarea id="pt" dir="auto"></textarea><button class="p" id="pgo">تحويل</button><button class="p hide" id="pubNow" style="margin-inline-start:6px">نشر مباشرة في التطبيق</button><textarea id="po" dir="ltr" readonly></textarea><p class="note">لمن تسجل دخولك بحساب المدير يظهر زر "نشر مباشرة": يكتب التوصيات في قاعدة البيانات فتظهر فوراً في التطبيق بدون تعديل signals.json.</p></div>
 </section>
 </main>
+<div id="dwrap" class="hide"><div id="dback"></div><nav id="drawer">
+<button class="du" id="duProf"><img id="duAv" class="hide" alt=""><span id="duAvP">👤</span><span style="flex:1;text-align:start"><b id="duName">مستخدم</b><small id="duMail"></small></span><span class="ed">✏️</span></button>
+<button data-pg="profile">👤 الملف الشخصي</button>
+<button data-pg="settings">⚙️ الإعدادات</button>
+<button data-pg="chart">📈 الرسم البياني</button>
+<button data-pg="sub">⭐ الاشتراك</button>
+<button data-pg="about">ℹ️ حول التطبيق</button>
+</nav></div>
+<section class="pg hide" id="pg-profile">
+<div class="pgh"><button class="pgb">→</button><h2>الملف الشخصي</h2></div>
+<div class="card" style="text-align:center">
+<img id="pfAv" class="pfav hide" alt=""><span id="pfAvP" class="pfav">👤</span>
+<div><button id="pfPic">📷 اختيار صورة</button><input type="file" id="pfFile" accept="image/*" class="hide"></div>
+</div>
+<div class="card"><label class="lb">الاسم</label><input id="pfName" maxlength="60" placeholder="اسمك">
+<div class="note" id="pfInfo"></div>
+<button class="p" id="pfSave" style="width:100%">حفظ</button></div>
+</section>
+<section class="pg hide" id="pg-settings">
+<div class="pgh"><button class="pgb">→</button><h2>الإعدادات</h2></div>
+<div class="card"><div class="row"><span>🌓 مظهر التطبيق</span><span><button id="thD">داكن</button> <button id="thL">فاتح</button></span></div></div>
+<div class="card"><button class="lnk" id="news">📰 الأخبار الاقتصادية — Investing.com</button><button class="lnk" id="charts" style="margin-top:6px">📈 الرسم البياني — TradingView</button><p class="note">التقويم الاقتصادي والشارتات لكل الأدوات، مباشرة داخل التطبيق.</p></div>
+<div class="card"><div class="row"><span>💵 المخاطرة لكل صفقة ($)</span><input id="riskIn" type="number" min="1" dir="ltr" style="width:90px"></div><p class="note">تُستخدم لتقدير الربح عند كل هدف في بطاقات التوصيات.</p></div>
+<div class="card"><button id="lout" style="width:100%">تسجيل الخروج</button></div>
+<div class="card" style="border-color:#7f1d1d"><button id="delac" style="width:100%;border-color:#7f1d1d;color:#ff9a9a">حذف الحساب نهائياً</button><p class="note">يحذف حسابك وبياناتك نهائياً ولا يمكن التراجع عنه.</p></div>
+</section>
+<section class="pg hide" id="pg-sub">
+<div class="pgh"><button class="pgb">→</button><h2>الاشتراك</h2></div>
+<div class="plan"><h3>المجانية</h3><p class="note">التوصيات اليومية والملخص والسجل</p><span class="tag open">الحالية</span></div>
+<div class="plan"><h3>الأساسية</h3><p class="note">مزايا إضافية تُعلن قريباً</p><span class="tag cancelled">قريباً</span></div>
+<div class="plan"><h3>الاحترافية</h3><p class="note">مزايا متقدمة تُعلن قريباً</p><span class="tag cancelled">قريباً</span></div>
+<p class="note" style="text-align:center">الباقات والأسعار ستُحدَّد بعد فترة التجربة.</p>
+</section>
+<section class="pg hide" id="pg-about">
+<div class="pgh"><button class="pgb">→</button><h2>حول التطبيق</h2></div>
+<div class="card"><h2 dir="ltr">Signal X Zone</h2><p class="note">تطبيق تعليمي يعرض توصيات وتحليلات تدريبية على العملات والذهب والعملات الرقمية والأسهم والمؤشرات، مع سجل نتائج شفاف.</p></div>
+<div class="card"><h2>إخلاء مسؤولية</h2>
+<p class="note">التوصيات هنا لأغراض تعليمية فقط وليست نصيحة استثمارية. التداول في العملات والذهب والعملات الرقمية والأسهم والمؤشرات ينطوي على مخاطر عالية وقد تخسر رأس مالك كله. النتائج السابقة لا تضمن نتائج مستقبلية. قرارك مسؤوليتك وحدك.</p>
+<h2>كيف نحسب النتائج؟</h2>
+<p class="note">R هو مقدار المخاطرة في الصفقة (المسافة بين الدخول ووقف الخسارة). الصفقة الرابحة تحسب بنسبة الهدف إلى المخاطرة، والخاسرة تحسب -1R، والملغاة لا تحسب.</p></div>
+</section>
+<section class="pg hide" id="pg-chart">
+<div class="pgh"><button class="pgb">→</button><h2>الرسم البياني</h2></div>
+<div class="card"><div class="row"><input id="tvSym" dir="ltr" placeholder="EURUSD, XAUUSD, BTCUSDT, US30, NVDA" style="flex:1"><button class="p" id="tvGo">عرض</button></div>
+<div id="tvChips" style="margin-top:6px"></div></div>
+<div class="card" style="padding:6px"><iframe id="tvf" title="TradingView" style="width:100%;height:62vh;border:0;border-radius:10px" onload="window.__tvOk=1"></iframe><div id="tvFail" class="hide" style="text-align:center;padding:10px;color:var(--mut)">تعذر تحميل الشارت داخل التطبيق — جرّب الرابط بالأسفل ⬇️</div>
+<div style="text-align:center;padding:8px"><a id="tvExt" href="https://www.tradingview.com/chart/" target="_blank" rel="noopener" style="color:var(--ac)">فتح الشارت في موقع TradingView ↗</a></div></div>
+</section>
+<section class="pg hide" id="pg-delete">
+<div class="pgh"><button class="pgb">→</button><h2>حذف الحساب نهائياً</h2></div>
+<div class="card" style="border-color:#7f1d1d"><p style="color:#ff9a9a;font-weight:700;margin:0 0 6px">⚠️ تحذير: هذا الإجراء نهائي</p><p class="note">سيُحذف حسابك وكل بياناتك الشخصية (الاسم، الصورة، البريد الإلكتروني، الهاتف) نهائياً، ولا يمكن التراجع أو استرجاع البيانات بعد الحذف.</p></div>
+<div class="card"><label class="lb">1) اكتب بريدك الإلكتروني كاملاً للتأكيد</label><input id="delEm" dir="ltr" type="email" placeholder="name@email.com">
+<label class="lb" style="margin-top:10px">2) أدخل كلمة المرور للتحقق من هويتك</label><input id="delPw" dir="ltr" type="password" placeholder="••••••••">
+<p class="note" id="delMsg" style="color:#ff9a9a;min-height:20px"></p></div>
+<div class="card"><p class="note" style="font-weight:700;color:var(--tx)">3) الخيار الأخير - هل تريد المتابعة؟</p>
+<button id="delYes" style="width:100%;border-color:#7f1d1d;color:#ff9a9a;margin-bottom:8px">نعم، احذف حسابي نهائياً</button>
+<button id="delNo" class="p" style="width:100%">إلغاء والرجوع</button></div>
+</section>
 <footer>⚠️ لأغراض تعليمية فقط وليست نصيحة استثمارية. النتائج السابقة لا تضمن نتائج مستقبلية.</footer>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ST={open:'مفتوحة',won:'رابحة',lost:'خاسرة',cancelled:'ملغاة'};
+const CLN={forex:'فوركس',crypto:'كريبتو',stock:'سهم',index:'مؤشر',gold:'ذهب'};
 const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const rr=s=>{const r=Math.abs(s.entry-s.sl);return r?Math.abs(s.tp-s.entry)/r:0};
-const R=s=>s.status=='won'?rr(s):s.status=='lost'?-1:0;
-const card=s=>`<div class="card"><div class="row"><span class="pair">${esc(s.pair)} <span class="${s.dir=='BUY'?'buy':'sell'}">${s.dir=='BUY'?'شراء':'بيع'}</span></span><span>${SMP?'<span class="tag" style="color:#f5b301">عينة</span> ':''}<span class="g">${esc(s.grade)}</span> <span class="tag ${s.status}">${ST[s.status]||''}</span></span></div>
-<div class="lv"><div><small>ENTRY</small>${s.entry}</div><div><small>SL</small>${s.sl}</div><div><small>TP (${rr(s).toFixed(1)}R)</small>${s.tp}</div></div>
-${s.note?`<div class="note">${esc(s.note)}</div>`:''}<div class="note">${s.status=='open'?'':'النتيجة: <bdi dir="ltr">'+R(s).toFixed(1)+'R</bdi> · '}${new Date(s.ts).toLocaleDateString('ar')}</div></div>`;
+const PR=s=>s.asset||s.pair||'';
+const TS=s=>s.time?Date.parse(s.time):(+s.ts||0);
+const CT=s=>s.closed_at?Date.parse(s.closed_at):TS(s);
+const TPS=s=>{const a=[s.tp1,s.tp2,s.tp3].filter(x=>typeof x=='number');return a.length?a:(typeof s.tp=='number'?[s.tp]:[])};
+const CLS=s=>{if(s.cls&&CLN[s.cls])return s.cls;const p=PR(s).toUpperCase();if(/XAU|XAG|GOLD/.test(p))return'gold';if(/BTC|ETH|USDT|USDC|SOL|XRP|DOGE|BNB/.test(p))return'crypto';if(/US30|NAS|SPX|DJI|DAX|GER|UK100|NDX/.test(p))return'index';if(/^[A-Z]{1,5}$/.test(p))return'stock';return'forex'};
+const DT=t=>{if(!t)return'';const d=new Date(t);return d.toLocaleDateString('ar',{timeZone:'UTC',day:'numeric',month:'numeric'})+' · '+d.toLocaleTimeString('ar',{timeZone:'UTC',hour:'2-digit',minute:'2-digit'})+' UTC'};
+const rr=s=>{const t=TPS(s)[0],r=Math.abs(s.entry-s.sl);return(r&&typeof t=='number')?Math.abs(t-s.entry)/r:0};
+const R=s=>{if(typeof s.result=='number')return s.result;return s.status=='won'?rr(s):s.status=='lost'?-1:0};
+const PNL=(s,t,i)=>{const o=s['pnl'+(i+1)];if(typeof o=='number')return o;const r=Math.abs(s.entry-s.sl);return r?Math.round(Math.max(1,+localStorage.getItem('sx_risk')||100)*Math.abs(t-s.entry)/r):null};
+const card=s=>{const tps=TPS(s);return `<div class="card"><div class="row"><span class="pair"><span class="${s.dir=='BUY'?'buy':'sell'}">${esc(PR(s))}</span> <span class="${s.dir=='BUY'?'buy':'sell'}">${s.dir=='BUY'?'شراء':'بيع'}</span> <span class="cls">${CLN[CLS(s)]}</span> <button class="tvbtn" onclick="openChart('${esc(PR(s))}')">📈</button></span><span>${SMP?'<span class="tag" style="color:#f5b301">عينة</span> ':''}<span class="g">${esc(s.grade)}</span> ${s.status=='open'?'<span class="tag open"><span class="dot dg"></span>مفتوحة</span>':s.status=='won'?'<span class="tag closed"><span class="dot dr"></span>مغلق</span>':'<span class="tag '+s.status+'">'+(ST[s.status]||'')+'</span>'}</span></div>
+<div class="lv"><div><small>ENTRY</small>${s.entry}</div><div><small class="lsl">SL</small>${s.sl}</div>${tps.map((t,i)=>`<div><small class="ltp">TP${i+1}</small>${t}</div>`).join('')}</div>
+${tps.length?`<div class="ppl">💰 ${tps.map((t,i)=>{const p=PNL(s,t,i);return p==null?'':`<bdi dir="ltr">TP${i+1} +$${p}</bdi>`}).filter(Boolean).join(' · ')}</div><div class="note" style="margin:0">تقدير على أساس مخاطرة $${RISK()} للصفقة — الربح الحقيقي يعتمد على حجم اللوت.</div>`:''}
+${s.note?`<div class="note">${esc(s.note)}</div>`:''}<div class="note">🕒 ${DT(TS(s))}${s.status!='open'&&s.closed_at?' · أُغلقت '+DT(CT(s)):''}${s.status!='open'?' · النتيجة: <bdi dir="ltr">'+R(s).toFixed(1)+'R</bdi>':''}</div></div>`};
 let SMP=true;
+let FILT=localStorage.getItem('sx_cls')||'all';
+const FCH=[['all','الكل'],['forex','فوركس'],['gold','ذهب'],['crypto','كريبتو'],['stock','أسهم'],['index','مؤشرات']];
+window.setFilt=c=>{FILT=c;localStorage.setItem('sx_cls',c);if(window.__last)draw(window.__last.d,window.__last.m)};
+const drawChips=()=>{const e=$('#fchips');if(e)e.innerHTML=FCH.map(([c,l])=>`<button class="chip${FILT==c?' on':''}" onclick="setFilt('${c}')">${l}</button>`).join('')};
+const ICW='<svg class="ic" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="rgba(38,212,102,.18)"/><path d="M5 9.3l2.6 2.6L13 6.5" fill="none" stroke="#26d466" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICL='<svg class="ic" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="rgba(242,99,99,.18)"/><path d="M5.8 5.8l6.4 6.4M12.2 5.8l-6.4 6.4" fill="none" stroke="#f26363" stroke-width="2" stroke-linecap="round"/></svg>';
+function sumHTML(S){
+const dn=S.filter(s=>s.status=='won'||s.status=='lost').sort((a,b)=>CT(b)-CT(a));
+const t0=new Date();t0.setUTCHours(0,0,0,0);
+const td=dn.filter(s=>CT(s)>=t0.getTime()),wk=dn.filter(s=>CT(s)>=Date.now()-7*864e5);
+const cw=a=>a.filter(s=>s.status=='won').length,cl=a=>a.length-cw(a);
+const row=s=>`<div class="sr"><span>${esc(PR(s))} <span class="${s.dir=='BUY'?'buy':'sell'}">${s.dir=='BUY'?'شراء':'بيع'}</span></span><span class="dt">${DT(CT(s))}</span>${s.status=='won'?ICW:ICL}</div>`;
+const lst=(a,em)=>a.length?a.map(row).join(''):`<div class="empty">${em}</div>`;
+return `<div class="sm"><h3>📊 ملخص النتائج</h3><div class="smc"><div><b>${cw(td)} ${ICW} · ${cl(td)} ${ICL}</b><span>اليوم (UTC)</span></div><div><b>${cw(wk)} ${ICW} · ${cl(wk)} ${ICL}</b><span>آخر ٧ أيام</span></div></div><h4>نتائج اليوم</h4>${lst(td,'لا توجد نتائج مغلقة اليوم')}<h4>نتائج آخر ٧ أيام</h4>${lst(wk,'لا توجد نتائج مغلقة هذا الأسبوع')}${wk.length?`<div class="srate">نسبة النجاح الأسبوعية: <bdi dir="ltr">${Math.round(cw(wk)/wk.length*100)}%</bdi> (${cw(wk)} من ${wk.length})</div>`:''}</div>`;
+}
+function perfHTML(S){
+const dn=S.filter(s=>s.status=='won'||s.status=='lost').sort((a,b)=>CT(b)-CT(a));
+const w=dn.filter(s=>s.status=='won').length,l=dn.length-w,net=dn.reduce((a,s)=>a+R(s),0);
+const rk=RISK();
+const money=dn.reduce((a,s)=>a+rk*R(s),0);
+const row=s=>`<div class="sr"><span>${esc(PR(s))} <span class="${s.dir=='BUY'?'buy':'sell'}">${s.dir=='BUY'?'شراء':'بيع'}</span></span><span class="dt">${DT(CT(s))}</span><bdi dir="ltr" class="${s.status=='won'?'won':'lost'}">${R(s).toFixed(1)}R</bdi>${s.status=='won'?ICW:ICL}</div>`;
+return `<div class="sm"><h3>🏆 سجل الأداء الكامل</h3><p class="note">كل الصفقات المغلقة بنتايجها كما هي، رابحة وخاسرة، بدون حذف. النتائج تقديرية لأغراض تعليمية، والأداء السابق لا يضمن النتائج المستقبلية.</p><div class="smc"><div><b>${dn.length}</b><span>صفقة مغلقة</span></div><div><b>${w} ✓ · ${l} ✗</b><span>رابحة / خاسرة</span></div><div><b>${dn.length?Math.round(w/dn.length*100)+'%':'—'}</b><span>نسبة النجاح</span></div><div><bdi dir="ltr"><b class="${net>=0?'won':'lost'}">${net.toFixed(1)}R</b></bdi><span>صافي R</span></div></div>${dn.length?`<div class="srate">العائد التقديري على مخاطرة $${rk} للصفقة: <bdi dir="ltr" class="${money>=0?'won':'lost'}">${money>=0?'+':''}$${Math.round(money)}</bdi></div>`:''}${dn.length?dn.map(row).join(''):'<div class="empty">لا توجد صفقات مغلقة بعد — يظهر السجل الكامل هنا تلقائياً.</div>'}</div>`;
+}
 function draw(d,m){
-const S=(d.signals||[]).sort((a,b)=>b.ts-a.ts),smp=d.sample!==false;SMP=smp;const tm=new Date((m&&m.date)||Date.now()).toLocaleString('ar');
+const S=(d.signals||[]).sort((a,b)=>TS(b)-TS(a)),smp=d.sample!==false;SMP=smp;const tm=new Date((m&&m.date)||Date.now()).toLocaleString('ar',{timeZone:'UTC'})+' UTC';
 $('#bn').innerHTML=(m&&m.cached?`<div class="banner" style="background:#3a0f0f;border-color:#ef4444;color:#ff9a9a">📴 أنت غير متصل بالإنترنت. هذه آخر نسخة محفوظة بتاريخ ${tm}. قد تكون الأسعار ومستويات الدخول قديمة، لا تعتمد عليها.</div>`:`<div class="note" style="text-align:center">آخر تحديث للتوصيات: ${tm}</div>`)+(smp?'<div class="banner">⚠️ تجريبي (Demo): البيانات المعروضة أمثلة للتصميم فقط، وليست توصيات حقيقية ولا سجل نتائج.</div>':'');
+window.__assets=[...new Set(S.map(PR))];if(window.renderTvChips)window.renderTvChips();
+window.__last={d,m};drawChips();
 const op=S.filter(s=>s.status=='open'),cl=S.filter(s=>s.status!='open');
-$('#feed').innerHTML=op.length?op.map(card).join(''):'<div class="empty">لا توجد توصيات مفتوحة الآن</div>';
-$('#hist').innerHTML=cl.length?cl.map(card).join(''):'<div class="empty">لا يوجد سجل بعد</div>';
+const fo=FILT=='all'?op:op.filter(s=>CLS(s)==FILT),fc=FILT=='all'?cl:cl.filter(s=>CLS(s)==FILT);
+$('#sum').innerHTML=sumHTML(S);$('#flist').innerHTML=fo.length?fo.map(card).join(''):'<div class="empty">لا توجد توصيات مفتوحة الآن</div>';
+$('#hist').innerHTML=fc.length?fc.map(card).join(''):'<div class="empty">لا يوجد سجل بعد</div>';
+$('#perf').innerHTML=perfHTML(S);
 const dn=S.filter(s=>s.status=='won'||s.status=='lost'),w=dn.filter(s=>s.status=='won').length,net=dn.reduce((a,s)=>a+R(s),0);
 const v=x=>smp?'—':x;
 $('#stats').innerHTML=(smp?'<div class="note">الإحصائيات تظهر بعد إضافة توصيات حقيقية.</div>':'')+`<div class="stats"><div class="st"><b>${v(dn.length?Math.round(w/dn.length*100)+'%':'0%')}</b><span>نسبة الربح</span></div><div class="st"><b>${v(net.toFixed(1)+'R')}</b><span>صافي R</span></div><div class="st"><b>${v(dn.length)}</b><span>صفقات مغلقة</span></div><div class="st"><b>${v(op.length)}</b><span>مفتوحة</span></div></div>`;
 }
+function toast(t){const e=$('#tst');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',5000)}
+window.toast=toast;
 function parse(line){
-const t=line.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)),gold=/xau|gold|ذهب/i.test(t),eur=/eur|يورو/i.test(t);if(!gold&&!eur)return null;
-const dir=/sell|short|بيع/i.test(t)?'SELL':/buy|long|شراء/i.test(t)?'BUY':null;if(!dir)return null;
-const n=k=>{const m=t.match(new RegExp('(?:'+k+')[^\\d]{0,12}?(\\d+(?:\\.\\d+)?)','i'));return m?parseFloat(m[1]):NaN};
-const sl=n('sl|stop|وقف'),tp=n('tp|target|هدف');let en=n('entry|دخول|@');
-if(isNaN(en)){const m=t.replace(/(?:sl|tp|stop|target|وقف|هدف)[^\d]{0,12}?\d+(?:\.\d+)?/gi,'').match(/(\d{1,5}\.\d+|\d{3,5})/);en=m?parseFloat(m[1]):NaN}
-if([en,sl,tp].some(isNaN))return null;
-return{id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),ts:Date.now(),pair:gold?'XAU/USD':'EUR/USD',dir,entry:en,sl,tp,grade:(t.match(/(?:^|[\s|,(])([ABC])(?=[\s|,)]|$)/)||[])[1]||'B',status:'open',note:(t.split('|')[1]||'').trim()}}
-$('#pgo').onclick=()=>{$('#po').value=$('#pt').value.split('\n').filter(x=>x.trim()).map(l=>{const o=parse(l);return o?JSON.stringify(o):'// تعذر فهم: '+l}).join(',\n')};
+const t=line.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)),tn=t.split('|')[0];
+const sm=tn.match(/^\s*([A-Za-z][A-Za-z0-9]{1,9})/);if(!sm)return null;
+const sym=sm[1].toUpperCase(),t2=tn.slice(sm[0].length);let asset=sym;
+if(/^(XAU|XAG)USD$/.test(sym))asset=sym.slice(0,3)+'/USD';
+else if(/^[A-Z]{6}$/.test(sym))asset=sym.slice(0,3)+'/'+sym.slice(3);
+else if(/(USDT|USDC)$/.test(sym))asset=sym.replace(/(USDT|USDC)$/,'')+'/'+sym.match(/(USDT|USDC)$/)[1];
+const dir=/sell|short|بيع/i.test(tn)?'SELL':/buy|long|شراء/i.test(tn)?'BUY':null;if(!dir)return null;
+const n=k=>{const m=t2.match(new RegExp('(?:'+k+')[^\\d]{0,12}?(\\d+(?:\\.\\d+)?)','i'));return m?parseFloat(m[1]):NaN};
+const tpn=i=>{const m=t2.match(new RegExp('(?:tp'+i+'|target'+i+')[^\\d]{0,12}?(\\d+(?:\\.\\d+)?)','i'));return m?parseFloat(m[1]):NaN};
+const sl=n('sl|stop|وقف');
+let tp1=tpn(1);if(isNaN(tp1)){const m=t2.match(/(?:tp|target|هدف)(?!\d)[^\d]{0,12}?(\d+(?:\.\d+)?)/i);tp1=m?parseFloat(m[1]):NaN}
+const tp2=tpn(2),tp3=tpn(3);
+let en=n('entry|دخول|@');
+if(isNaN(en)){const m=t2.replace(/(?:sl|stop|tp\d?|target\d?|وقف|هدف)[^\d]{0,12}?\d+(?:\.\d+)?/gi,'').match(/(\d+(?:\.\d+)?)/);en=m?parseFloat(m[1]):NaN}
+if([en,sl,tp1].some(isNaN))return null;
+const cls=/كريبتو|crypto/i.test(t)?'crypto':/سهم|stock/i.test(t)?'stock':/مؤشر|index/i.test(t)?'index':/ذهب|gold/i.test(t)?'gold':null;
+const o={id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),time:new Date().toISOString().replace(/\.\d+Z$/,'Z'),asset,dir,entry:en,sl,tp1,grade:(t2.match(/(?:^|[\s|,(])([ABC])(?=[\s|,)]|$)/)||[])[1]||'B',status:'open'};
+if(!isNaN(tp2))o.tp2=tp2;if(!isNaN(tp3))o.tp3=tp3;if(cls)o.cls=cls;
+const note=(t.split('|')[1]||'').trim();if(note)o.note=note;
+return o}
+$('#pgo').onclick=()=>{const L=$('#pt').value.split('\n').filter(x=>x.trim());$('#po').value=L.map(l=>{const o=parse(l);return o?JSON.stringify(o):'// تعذر فهم: '+l}).join(',\n');window.__pend=L.map(parse).filter(Boolean);const pb=$('#pubNow');if(pb)pb.classList.toggle('hide',!(window.__isAdmin&&window.__pend.length))};
+$('#pubNow').onclick=()=>{if(window.publishSignals)window.publishSignals(window.__pend||[])};
 if(location.search.includes('admin'))$('#adm').classList.remove('hide');
 $$('#tb button').forEach(b=>b.onclick=()=>{$$('main section').forEach(e=>e.classList.toggle('hide',e.id!=b.dataset.t));$$('#tb button').forEach(x=>x.classList.toggle('on',x==b))});
-fetch('signals.json',{cache:'no-store'}).then(r=>{const m={cached:r.headers.get('X-From-Cache')=='1',date:r.headers.get('date')};return r.json().then(d=>draw(d,m))}).catch(()=>{$('#feed').innerHTML='<div class="empty">تعذر تحميل التوصيات. تأكد من الاتصال بالإنترنت.</div>'});
-let ip;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('#inst').classList.remove('hide')});
+let MT=0;
+function load(first){fetch('signals.json',{cache:'no-store'}).then(r=>{const m={cached:r.headers.get('X-From-Cache')=='1',date:r.headers.get('date')};return r.json().then(d=>{draw(d,m);const sg=d.signals||[],mx=sg.length?Math.max.apply(null,sg.map(TS)):0,th=first?(+localStorage.getItem('sx_mt')||0):MT;if(th>0&&mx>th){const nw=sg.find(s=>TS(s)==mx);if(nw)toast('📈 توصية جديدة: '+PR(nw)+' '+(nw.dir=='BUY'?'شراء':'بيع'))}MT=mx;localStorage.setItem('sx_mt',mx)})}).catch(()=>{if(first)$('#flist').innerHTML='<div class="empty">تعذر تحميل التوصيات. تأكد من الاتصال بالإنترنت.</div>'})}
+load(true);setInterval(()=>{if(!document.hidden&&!window.__liveFS)load(false)},90000);
+window.notify=t=>{toast(t);try{if('Notification'in window&&Notification.permission=='granted')new Notification(t)}catch(e){}};
+(async()=>{try{
+const {firebaseConfig}=await import('./firebase-config.js');
+if(String(firebaseConfig.apiKey).startsWith('PASTE'))return;
+const B='https://www.gstatic.com/firebasejs/10.12.2/';
+const A=await import(B+'firebase-app.js'),F=await import(B+'firebase-firestore.js');
+const app=A.getApps().length?A.getApp():A.initializeApp(firebaseConfig);
+const db=F.getFirestore(app);
+let firstSnap=true;const prev={};
+F.onSnapshot(F.query(F.collection(db,'signals'),F.orderBy('time','desc'),F.limit(200)),snap=>{
+if(snap.empty)return;
+const signals=snap.docs.map(d=>({id:d.id,...d.data()}));
+window.__liveFS=true;
+draw({signals,sample:false},{date:new Date().toUTCString(),cached:snap.metadata.fromCache});
+if(firstSnap){signals.forEach(s=>prev[s.id]=s);firstSnap=false;return}
+snap.docChanges().forEach(ch=>{
+const s={id:ch.doc.id,...ch.doc.data()};
+if(ch.type=='added')notify('📈 توصية جديدة: '+PR(s)+' '+(s.dir=='BUY'?'شراء':'بيع'));
+if(ch.type=='modified'){const o=prev[s.id];
+if(o&&o.status=='open'&&s.status=='won')notify('🎯 '+PR(s)+' رابحة'+(s.result?' — '+s.result:''));
+else if(o&&o.status=='open'&&s.status=='lost')notify('🛑 '+PR(s)+' ضربت وقف الخسارة');
+else if(o&&o.status=='open'&&s.status=='cancelled')notify('⛔ '+PR(s)+' أُلغيت');
+else if(o&&o.status==s.status&&o.result!=s.result&&s.result)notify('📊 تحديث '+PR(s)+': '+s.result)}
+prev[s.id]=s});
+},e=>{});
+}catch(e){}})();
+const setTH=t=>{localStorage.setItem('sx_theme',t);document.body.classList.toggle('light',t=='light');const d=$('#thD'),l=$('#thL');if(d){d.classList.toggle('on',t!='light');l.classList.toggle('on',t=='light')}};
+setTH(localStorage.getItem('sx_theme')||'dark');
+$('#thD').onclick=()=>setTH('dark');$('#thL').onclick=()=>setTH('light');
+$('#menu').onclick=()=>$('#dwrap').classList.remove('hide');
+$('#dback').onclick=()=>$('#dwrap').classList.add('hide');
+$$('#drawer button[data-pg]').forEach(b=>b.onclick=()=>{$('#dwrap').classList.add('hide');if(b.dataset.pg=='chart'){openChart($('#tvSym').value||'EURUSD')}else{$('#pg-'+b.dataset.pg).classList.remove('hide');if(b.dataset.pg=='profile'&&window.loadProf)window.loadProf()}});
+$$('.pgb').forEach(b=>b.onclick=()=>b.closest('.pg').classList.add('hide'));
+$('#news').onclick=()=>window.open('https://sa.investing.com/economic-calendar/','_blank','noopener');
+$('#charts').onclick=()=>openChart($('#tvSym').value||'EURUSD');
+$('#duProf').onclick=()=>{$('#dwrap').classList.add('hide');$('#pg-profile').classList.remove('hide');if(window.loadProf)window.loadProf()};
+const RISK=()=>Math.max(1,+localStorage.getItem('sx_risk')||100);
+const ri=$('#riskIn');ri.value=RISK();ri.onchange=()=>{localStorage.setItem('sx_risk',RISK()&&Math.max(1,+ri.value||100));ri.value=Math.max(1,+ri.value||100);localStorage.setItem('sx_risk',ri.value);load(false)};
+function tvMap(sym){sym=String(sym||'').trim().toUpperCase();if(!sym)return'';if(sym.includes(':'))return sym;const raw=sym.replace(/[\/\s]/g,'');
+if(/^(XAUUSD|GOLD|XAU)$/.test(raw))return'OANDA:XAUUSD';
+if(/^(XAGUSD|SILVER|XAG)$/.test(raw))return'OANDA:XAGUSD';
+if(/(USDT|USDC)$/.test(raw))return'BINANCE:'+raw;
+if(/^(US30|DJ30|DOW|DJI)$/.test(raw))return'TVC:DJI';
+if(/^(NAS100|US100|USTEC|NDX)$/.test(raw))return'TVC:NDX';
+if(/^(SPX500|US500|SPX|SP500)$/.test(raw))return'TVC:SPX';
+if(/^(GER40|DE40|DAX)$/.test(raw))return'TVC:DAX';
+if(/^[A-Z]{6}$/.test(raw))return'FX:'+raw;
+return raw}
+function openChart(sym){const tv=tvMap(sym);if(!tv)return;$('#pg-chart').classList.remove('hide');$('#tvSym').value=sym;
+window.renderTvChips=()=>{const a=window.__assets||[];$('#tvChips').innerHTML=a.length?a.map(x=>`<button class="chip" onclick="openChart('${x}')">${esc(x)}</button>`).join(''):''};
+window.renderTvChips();
+const th=document.body.classList.contains('light')?'light':'dark';
+window.__tvOk=0;$('#tvFail').classList.add('hide');clearTimeout(window.__tvT);window.__tvT=setTimeout(()=>{if(!window.__tvOk)$('#tvFail').classList.remove('hide')},6000);$('#tvf').src='https://www.tradingview.com/widgetembed/?symbol='+encodeURIComponent(tv)+'&interval=60&theme='+th+'&style=1&locale=ar&hide_side_toolbar=1&allow_symbol_change=1&timezone=Etc%2FUTC';
+$('#tvExt').href='https://www.tradingview.com/chart/?symbol='+encodeURIComponent(tv)}
+window.openChart=openChart;
+let ip;addEventListener('beforeinstallprompt'
+,e=>{e.preventDefault();ip=e;$('#inst').classList.remove('hide')});
 $('#inst').onclick=()=>ip&&ip.prompt();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+<script type="module">
+import { firebaseConfig } from './firebase-config.js';
+const VAPID='PASTE_VAPID_KEY';
+try{
+if(VAPID.indexOf('PASTE')!==0&&'Notification'in window&&'serviceWorker'in navigator){
+const B='https://www.gstatic.com/firebasejs/10.12.2/';
+const A=await import(B+'firebase-app.js');
+const M=await import(B+'firebase-messaging.js');
+if(await M.isSupported()){
+const app=A.getApps().length?A.getApp():A.initializeApp(firebaseConfig);
+const mg=M.getMessaging(app);
+const b=document.getElementById('bell');b.classList.remove('hide');
+const reg=await navigator.serviceWorker.ready;
+const sub=async()=>{try{await M.getToken(mg,{vapidKey:VAPID,serviceWorkerRegistration:reg});b.classList.add('p');window.toast('✅ الإشعارات مفعلة، ستوصلك التوصيات الجديدة')}catch(e){window.toast('تعذر تفعيل الإشعارات')}};
+if(Notification.permission==='granted')sub();
+b.onclick=async()=>{if(Notification.permission==='granted')sub();else{const p=await Notification.requestPermission();if(p==='granted')sub();else window.toast('تم رفض إذن الإشعارات من المتصفح')}};
+M.onMessage(mg,p=>{const n=p.notification||{};window.toast('📈 '+(n.title||'توصية جديدة')+(n.body?' — '+n.body:''))});
+}}
+}catch(e){}
+</script>
+<script type="module">
+import { firebaseConfig } from './firebase-config.js';
+try{
+if(String(firebaseConfig.apiKey).startsWith('PASTE'))throw 0;
+const B='https://www.gstatic.com/firebasejs/__FV__/';
+const A=await import(B+'firebase-app.js');
+const F=await import(B+'firebase-firestore.js');
+const Au=await import(B+'firebase-auth.js');
+const app=A.getApps().length?A.getApp():A.initializeApp(firebaseConfig);
+const db=F.getFirestore(app),auth=Au.getAuth(app);
+const $=s=>document.querySelector(s);
+let PROF={},PHOTO='';
+const paint=()=>{
+const n=PROF.name||'',ph=PROF.photo||'';
+$('#duName').textContent=n||'مستخدم';
+const pairs=[[$('#duAv'),$('#duAvP')],[$('#pfAv'),$('#pfAvP')]];
+for(const[im,pl]of pairs){if(ph){im.src=ph;im.classList.remove('hide');pl.classList.add('hide')}else{im.classList.add('hide');pl.classList.remove('hide')}}
+$('#pfName').value=n;
+$('#pfInfo').textContent=[PROF.country,PROF.phone].filter(Boolean).join(' · ');
+};
+window.loadProf=paint;
+Au.onAuthStateChanged(auth,async u=>{
+if(!u)return;
+window.__isAdmin=u.uid=='FSL0rccHWbbrrTsGwuqFOflTlwr1';if(window.__isAdmin)$('#adm').classList.remove('hide');
+$('#duMail').textContent=u.email||'';
+try{const s=await F.getDoc(F.doc(db,'users',u.uid));PROF=s.exists()?s.data():{}}catch(e){PROF={}}
+paint();
+});
+$('#pfPic').onclick=()=>$('#pfFile').click();
+$('#pfFile').onchange=e=>{
+const f=e.target.files[0];if(!f)return;
+const img=new Image();
+img.onload=()=>{const m=Math.min(img.width,img.height),c=document.createElement('canvas');c.width=c.height=200;c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,200,200);PHOTO=c.toDataURL('image/jpeg',0.85);const im=$('#pfAv');im.src=PHOTO;im.classList.remove('hide');$('#pfAvP').classList.add('hide')};
+img.src=URL.createObjectURL(f);
+};
+$('#pfSave').onclick=async()=>{
+const u=auth.currentUser;if(!u){window.toast('سجّل دخولك أولاً');return}
+const name=$('#pfName').value.trim().slice(0,60);
+try{const d={name};if(PHOTO)d.photo=PHOTO;await F.updateDoc(F.doc(db,'users',u.uid),d);PROF.name=name;if(PHOTO)PROF.photo=PHOTO;paint();window.toast('✅ تم حفظ الملف الشخصي')}catch(e){window.toast('تعذر الحفظ، حاول مرة أخرى')}
+};
+$('#lout').onclick=async()=>{try{await Au.signOut(auth)}catch(e){}};
+window.publishSignals=async arr=>{
+const u=auth.currentUser;
+if(!u||u.uid!='FSL0rccHWbbrrTsGwuqFOflTlwr1'){window.toast('النشر المباشر متاح لحساب المدير فقط');return}
+let ok=0;
+for(const o of arr){try{const d={...o};delete d.id;await F.addDoc(F.collection(db,'signals'),d);ok++}catch(e){}}
+window.toast('✅ تم نشر '+ok+' من '+arr.length+' توصية')};
+$('#delac').onclick=()=>{$('#pg-delete').classList.remove('hide');$('#delEm').value='';$('#delPw').value='';$('#delMsg').textContent=''};
+$('#delNo').onclick=()=>$('#pg-delete').classList.add('hide');
+$('#delYes').onclick=async()=>{
+const u=auth.currentUser;if(!u)return;
+const em=$('#delEm').value.trim().toLowerCase(),pw=$('#delPw').value;
+if(em!=(u.email||'').toLowerCase()){$('#delMsg').textContent='البريد المكتوب لا يطابق بريد حسابك';return}
+if(!pw){$('#delMsg').textContent='أدخل كلمة المرور';return}
+$('#delMsg').textContent='جارٍ الحذف...';
+try{
+const cr=Au.EmailAuthProvider.credential(u.email,pw);
+await Au.reauthenticateWithCredential(u,cr);
+await F.deleteDoc(F.doc(db,'users',u.uid));
+await Au.deleteUser(u);
+window.toast('تم حذف الحساب نهائياً');$('#pg-delete').classList.add('hide');
+}catch(e){const m=e&&e.code||'';
+$('#delMsg').textContent=(m=='auth/wrong-password'||m=='auth/invalid-credential')?'كلمة المرور غير صحيحة':(m=='auth/too-many-requests'?'محاولات كثيرة، انتظر قليلاً ثم حاول مجدداً':'تعذر حذف الحساب، حاول مرة أخرى')}
+};
+}catch(e){}
 </script>
 <script type="module" src="auth.js"></script>
 </body>
