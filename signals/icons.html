@@ -1,16 +1,93 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Signal X Zone Icons</title>
-<style>body{background:#0b1220;color:#fff;font-family:system-ui,Tahoma,sans-serif;text-align:center;padding:20px;font-size:17px}
-img{width:160px;height:160px;border-radius:36px;margin:10px}button{display:block;width:100%;max-width:340px;margin:10px auto;padding:14px;font-size:17px;border:0;border-radius:12px;background:#3b82f6;color:#fff;font-weight:700}p{color:#b4c2d9;line-height:1.7}</style></head><body>
-<h2>أيقونات Signal X Zone</h2><img id="pv" alt="">
-<p>اضغط كل زر لحفظ الملف باسمه الصحيح، ثم ارفع الملفات الثلاثة إلى مجلد signals في GitHub.</p>
-<button data-n="icon-192.png" data-s="192">حفظ icon-192.png</button>
-<button data-n="icon-512.png" data-s="512">حفظ icon-512.png</button>
-<button data-n="apple-touch-icon.png" data-s="180">حفظ apple-touch-icon.png</button>
+<style>
+body{background:#0b1220;color:#fff;font-family:system-ui,Tahoma,sans-serif;text-align:center;padding:16px;font-size:17px}
+img{width:140px;height:140px;border-radius:30px;margin:8px;background:#000}
+button{display:block;width:100%;max-width:340px;margin:10px auto;padding:14px;font-size:17px;border:0;border-radius:12px;background:#3b82f6;color:#fff;font-weight:700}
+p{color:#b4c2d9;line-height:1.7}
+#err{color:#ff9a9a}
+</style>
+</head>
+<body>
+<h2>أيقونات Signal X Zone</h2>
+<div id="pv"></div>
+<p>اضغط كل زر لحفظ الملف. إذا لم يبدأ التحميل، اضغط مطولاً على الصورة أسفل الزر واختر تنزيل الصورة.</p>
+<div id="list"></div>
 <p id="m"></p>
+<p id="err"></p>
 <script>
-const SVG='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="nv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14213d"/><stop offset="1" stop-color="#050810"/></linearGradient><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#047857"/></linearGradient><linearGradient id="go" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#d98e00"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#15803d"/></linearGradient><linearGradient id="r2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset="1" stop-color="#b91c1c"/></linearGradient><radialGradient id="rad" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#22c55e" stop-opacity=".45"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></radialGradient><filter id="gl"><feGaussianBlur stdDeviation="9"/></filter></defs><rect width="512" height="512" fill="#000"/><path d="M88 150V400" stroke="#cfd6e2" stroke-width="9" stroke-linecap="round"/><rect x="60.0" y="200" width="56" height="130" rx="12" fill="url(#g2)" /><path d="M172 110V420" stroke="#cfd6e2" stroke-width="9" stroke-linecap="round"/><rect x="144.0" y="160" width="56" height="200" rx="12" fill="url(#g2)" /><path d="M256 170V430" stroke="#cfd6e2" stroke-width="9" stroke-linecap="round"/><rect x="228.0" y="240" width="56" height="150" rx="12" fill="url(#r2)" /><path d="M340 100V400" stroke="#cfd6e2" stroke-width="9" stroke-linecap="round"/><rect x="312.0" y="130" width="56" height="170" rx="12" fill="url(#g2)" /><path d="M424 60V330" stroke="#cfd6e2" stroke-width="9" stroke-linecap="round"/><rect x="396.0" y="90" width="56" height="160" rx="12" fill="url(#g2)" /></svg>';
-const U='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(SVG);
-document.getElementById('pv').src=U;
-function mk(s){return new Promise(r=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=s;const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,s,s);x.drawImage(i,0,0,s,s);c.toBlob(r,'image/png')};i.src=U})}
+window.onerror=function(e){document.getElementById('err').textContent='خطأ: '+e};
+var CANDLES=[
+[88,150,400,200,330,0],
+[172,110,420,160,360,0],
+[256,170,430,240,390,1],
+[340,100,400,130,300,0],
+[424,60,330,90,250,0]
+];
+function rr(x,a,b,w,h,r){
+x.beginPath();
+x.moveTo(a+r,b);
+x.arcTo(a+w,b,a+w,b+h,r);
+x.arcTo(a+w,b+h,a,b+h,r);
+x.arcTo(a,b+h,a,b,r);
+x.arcTo(a,b,a+w,b,r);
+x.closePath();
+}
+function draw(s){
+var c=document.createElement('canvas');
+c.width=s;c.height=s;
+var x=c.getContext('2d');
+var k=s/512;
+x.fillStyle='#000';
+x.fillRect(0,0,s,s);
+for(var i=0;i<CANDLES.length;i++){
+var d=CANDLES[i];
+var cx=d[0]*k;
+x.strokeStyle='#cfd6e2';
+x.lineWidth=9*k;
+x.lineCap='round';
+x.beginPath();
+x.moveTo(cx,d[1]*k);
+x.lineTo(cx,d[2]*k);
+x.stroke();
+var g=x.createLinearGradient(0,d[3]*k,0,d[4]*k);
+if(d[5]){g.addColorStop(0,'#f87171');g.addColorStop(1,'#b91c1c');}
+else{g.addColorStop(0,'#4ade80');g.addColorStop(1,'#15803d');}
+x.fillStyle=g;
+rr(x,cx-28*k,d[3]*k,56*k,(d[4]-d[3])*k,12*k);
+x.fill();
+}
+return c;
+}
+var FILES=[['icon-192.png',192],['icon-512.png',512],['apple-touch-icon.png',180]];
+var pv=document.getElementById('pv');
+var list=document.getElementById('list');
+FILES.forEach(function(f){
+var url=draw(f[1]).toDataURL('image/png');
+var box=document.createElement('div');
+var b=document.createElement('button');
+b.textContent='حفظ '+f[0];
+b.onclick=function(){
+var a=document.createElement('a');
+a.href=url;
+a.download=f[0];
+document.body.appendChild(a);
+a.click();
+a.remove();
+document.getElementById('m').textContent='تم الضغط على: '+f[0];
+};
+var im=document.createElement('img');
+im.src=url;
+im.alt=f[0];
+box.appendChild(b);
+box.appendChild(im);
+list.appendChild(box);
+});
+document.getElementById('m').textContent='جاهز: تم إنشاء 3 صور.';
+</script>
+</body>
+</html>
