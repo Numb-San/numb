@@ -50,7 +50,9 @@ a{color:#6aa6ff}
 </div>
 </main>
 <script type="module">
-import { firebaseConfig, adminEmail } from './firebase-config.js';
+import { firebaseConfig } from './firebase-config.js';
+// >>> الصق معرف المشرف (UID) هنا بدل FSL0rccHWbbrrTsGwuqFOflTlwr1 مع الإبقاء على علامتي التنصيص <<<
+const ADMIN_UID = 'FSL0rccHWbbrrTsGwuqFOflTlwr1';
 const B = 'https://www.gstatic.com/firebasejs/10.12.2/';
 const $ = i => document.getElementById(i);
 const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -101,7 +103,7 @@ if (String(firebaseConfig.apiKey).startsWith('PASTE')) {
   Au.onAuthStateChanged(auth, async u => {
     $('lg').className = $('db').className = 'h';
     if (!u) { $('msg').textContent = 'سجّل الدخول ببريد المشرف.'; $('lg').className = ''; return; }
-    if (u.email !== adminEmail) { $('msg').textContent = 'هذا الحساب ليس مشرفاً. لا توجد صلاحية.'; $('lg').className = ''; return; }
+    if (u.uid !== ADMIN_UID) { $('msg').textContent = 'هذا الحساب ليس مشرفاً. لا توجد صلاحية.'; $('lg').className = ''; return; }
     $('msg').textContent = '';
     $('db').className = '';
     try { await load(); } catch (e) { $('msg').textContent = 'تعذر تحميل البيانات: ' + (e.code || e) + ' (تأكد من نشر قواعد Firestore)'; }
