@@ -1,4 +1,6 @@
-import { firebaseConfig, adminEmail } from './firebase-config.js';
+import { firebaseConfig } from './firebase-config.js';
+// >>> الصق معرف المشرف (UID) هنا بدل FSL0rccHWbbrrTsGwuqFOflTlwr1 مع الإبقاء على علامتي التنصيص <<<
+const ADMIN_UID = 'FSL0rccHWbbrrTsGwuqFOflTlwr1';
 const V = '10.12.2';
 const B = 'https://www.gstatic.com/firebasejs/' + V + '/';
 const ready = !String(firebaseConfig.apiKey).startsWith('PASTE');
@@ -113,7 +115,7 @@ if(!h || !user) return;
 var s = document.createElement('span');
 s.id = 'axBar';
 var html = '';
-if(adminEmail && user.email == adminEmail) html += '<a class="axb" href="admin.html">لوحة التحكم</a>';
+if(user.uid == ADMIN_UID) html += '<a class="axb" href="admin.html">لوحة التحكم</a>';
 html += '<a class="axb" href="#" id="axO">خروج</a>';
 s.innerHTML = html;
 h.appendChild(s);
